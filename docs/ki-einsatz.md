@@ -4,24 +4,24 @@ Stand: 30.11.2026. Die vollständige Deklaration steht in [Kapitel 6 der README]
 
 ## Meine Vorarbeiten
 
-Die Idee für den Bergtag-Rechner kommt aus meinen eigenen Interessen und Erfahrungen. Ich habe das Thema gewählt, Zielgruppe und Ablauf festgelegt, Feedback aufgenommen, Handskizzen gezeichnet und das Figma-Mockup erstellt. Diese Vorarbeiten bildeten die Grundlage für die Anwendung.
+Die Idee für den Bergtag-Rechner kommt aus meinen eigenen Bergausflügen. Ich habe das Thema gewählt, Zielgruppe, Personas und Ablauf festgelegt, Feedback eingeholt, die Handskizzen gezeichnet und das Figma-Mockup mit elf Screens und drei Abläufen erstellt. Das SvelteKit-Projekt, das GitHub-Repository und das Netlify-Deployment habe ich vor dem Einsatz von Codex eingerichtet. Diese Vorarbeiten sind die Grundlage, nach der Codex die App gebaut hat.
 
 > **Übung 10:** Das Mockup habe ich selbst in Figma erstellt. Figma Make und andere KI-Funktionen von Figma wurden dafür nicht verwendet. Frühere Unterstützung bei Skizzenvorlagen und Texten ist davon getrennt zu betrachten.
 
 ## Unterstützung im Projekt
 
-| Phase              | Mein Beitrag                                                                          | KI-Unterstützung                                                                                      |
-| ------------------ | ------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Idee und Entwurf   | Thema, Erfahrungen, Zielgruppe, Entscheidungen, Handskizzen und Mockup                | Claude für Recherche, Skizzenvorlagen und Formulierungsentwürfe                                       |
-| Umsetzung          | Gewünschte Funktionen und Ablauf vorgeben, Rückfragen und Änderungswünsche einbringen | Codex für wesentliche direkte Codeänderungen an Seiten, Komponenten, Berechnung und MongoDB-Anbindung |
-| Technische Prüfung | Geplanten Ablauf und Beispielrechnung als Vergleich vorgeben                          | Codex für automatisierte Tests, Browserdurchläufe, Diagnose und Fehlerkorrekturen                     |
-| Dokumentation      | Vorhandene Planung und Vorgaben zum Inhalt bereitstellen                              | Entwürfe und Überarbeitung technischer Beschreibungen, README und Prüfprotokoll                       |
+| Phase              | Mein Beitrag                                                                          | KI-Unterstützung                                                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Idee und Entwurf   | Thema, Erfahrungen, Zielgruppe, Entscheidungen, Handskizzen und Mockup                | Claude für Recherche, Skizzenvorlagen, Formulierungsentwürfe, die Planung von Übung 11 und das Gegenprüfen der Abgabe |
+| Umsetzung          | Gewünschte Funktionen und Ablauf vorgeben, Rückfragen und Änderungswünsche einbringen | Codex für wesentliche direkte Codeänderungen an Seiten, Komponenten, Berechnung und MongoDB-Anbindung                 |
+| Technische Prüfung | Geplanten Ablauf und Beispielrechnung als Vergleich vorgeben                          | Codex für automatisierte Tests, Browserdurchläufe, Diagnose und Fehlerkorrekturen                                     |
+| Dokumentation      | Vorhandene Planung und Vorgaben zum Inhalt bereitstellen                              | Entwürfe und Überarbeitung technischer Beschreibungen, README und Prüfprotokoll                                       |
 
 Auch die Nacharbeit an Formular, Quellenprüfung und Dokumentation wurde mit Codex umgesetzt. Dabei wurden unpassende Fragen entfernt, Quellen gegengeprüft und der Entwurfsbezug genauer dokumentiert. Die Unterstützung ging über einzelne Codebeispiele hinaus. Eine prozentuale Aufteilung wurde nicht erfasst. Die genaue Modellversion der Codex-Sitzung ist nicht dokumentiert.
 
-## Meine anschliessende Überarbeitung
+## Nach dem ersten Stand von Codex
 
-Nach dem ersten, mit Codex erstellten technischen Stand habe ich fast die gesamte Anwendung selbst nochmals in Visual Studio Code umgesetzt. Bei Fehlern und Unklarheiten habe ich KI für Erklärungen und Korrekturvorschläge genutzt. Die oben beschriebene direkte Codeerstellung und die automatisierten Prüfungen betreffen den zuvor gemeinsam erarbeiteten Stand; sie gehören weiterhin zur Entstehung des Projekts.
+Nach dem ersten Stand von Codex habe ich den Code in VS Code durchgearbeitet und mir von Codex die Teile erklären lassen, die ich nicht verstanden habe. Das Formular habe ich danach zusammen mit Codex überarbeitet. Den Code habe ich also nicht von Grund auf selbst geschrieben. Mein Anteil bei der Umsetzung war, Codex zu steuern, die Ergebnisse mit meinem Mockup zu prüfen und den Code zu verstehen.
 
 ## Erfahrungen aus Übung 11
 
