@@ -73,3 +73,11 @@ Die geheimen Passwortwerte wurden für diese Prüfung nicht gelesen oder ausgege
 Die Dokumentation wurde auf den Stand von Übung 11 gebracht: Ablaufdiagramm ergänzt, veraltete Atlas-Aufgabe im Umsetzungsplan korrigiert und Abgabeübersicht mit App-/Repository-Link erstellt. Die Reflexion ist gekürzt; eigene Entwurfsarbeit und technische Unterstützung bleiben getrennt beschrieben. Die Kapitelstruktur der README und lokale Dokumentationslinks wurden geprüft.
 
 Nach der kleinen Textkorrektur an der Ladeanzeige bestanden erneut alle sechs Berechnungstests, die Codeprüfung (0 Fehler, 0 Warnungen) und der Produktionsbuild. Die bisherige Anzeige beim Übernehmen eines Spartipps konnte fälschlich «Wird gespeichert» anzeigen. Sie lautet jetzt allgemein «Wird verarbeitet», da erst die spätere Speicheraktion einen Plan anlegt.
+
+## Nacharbeit an Bedienung und Nachvollziehbarkeit, 30.11.2026
+
+- Formular im lokalen Browser geprüft: Bei Wandern fehlen Ski- und Jugendpreisfragen. Ohne Auto fehlen Personenzahl und Verkehrsmittelwahl. Nach Auto → kein Auto wird mit dem Zug gerechnet; die Wanderrechnung ergibt CHF 67 (25 Anreise + 32 Bergbahn + 10 Picknick).
+- Datumsfeld erklärt die fehlende Preisabhängigkeit. Ergebnis bezeichnet die Zahlen vor der Kostenaufteilung als Modellrechnung. TCS-Quelle für den Kilometeransatz direkt im Vergleich verlinkt.
+- Quellen bei TCS und SBB geprüft; offizielle Flumserberg-Tarifseite gegengeprüft. Abweichende Alterskategorien und Tagespreise ausdrücklich dokumentiert. Keine Modellwerte als recherchierte Gebietstarife ausgegeben.
+- README sprachlich überarbeitet, nicht ausreichend belegte statistische Aussagen entfernt, Entwurfsvergleich und Quellenprüfung ergänzt. Vorläufige Evaluationsziele und Aufgaben sind als Planung bezeichnet, nicht als Durchführung.
+- Sechs Berechnungstests bestanden, Svelte-Prüfung ohne Fehler/Warnungen, Produktionsbuild erfolgreich. Browseransicht visuell geprüft; der Dateiexport der Screenshots war durch die Browsersteuerung nicht erfolgreich. Deshalb keine nicht vorhandenen Bildnachweise verlinkt.

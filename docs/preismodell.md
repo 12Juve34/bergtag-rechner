@@ -2,7 +2,7 @@
 
 Stand: 30.11.2026, Modell `2026-11-v1`.
 
-Die Zahlen in diesem ersten Prototyp sind **frei gewählte Beispielwerte**, keine recherchierten aktuellen Tarife. Das ist eine bewusste Grenze der ersten Umsetzung. Die vorhandenen Quellenlinks in der README sind Anlaufstellen zur späteren Prüfung, kein Beleg für diese Zahlen. Vor der Endabgabe müssen die Ansätze mit Datum und Quellen überprüft oder durch nachvollziehbare Werte ersetzt werden.
+Die Zahlen in diesem ersten Prototyp sind **frei gewählte Beispielwerte**, keine aktuellen Gebietstarife. Der Autokostenansatz von CHF 0.74/km wurde bei TCS geprüft; die vereinfachte Halbtax-Regel bei SBB gegengeprüft. Was diese Quellen tragen und was weiterhin angenommen ist, steht in den [Preisquellen](preisquellen.md). Das ist eine bewusste Grenze der ersten Umsetzung. Die vorhandenen Quellenlinks in der README sind Anlaufstellen zur späteren Prüfung, kein Beleg für diese Zahlen. Vor der Endabgabe müssen die Ansätze mit Datum und Quellen überprüft oder durch nachvollziehbare Werte ersetzt werden.
 
 Die Beispielwerte stehen in `src/lib/server/katalog.js` und werden ohne Überschreiben vorhandener Daten in MongoDB `skigebiete` eingetragen. Die Rechnung liest diese Collection. Gespeicherte Pläne behalten ihren Preisstand; Bearbeiten berechnet mit dem aktuellen Katalog neu.
 

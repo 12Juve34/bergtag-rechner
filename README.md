@@ -32,7 +32,7 @@
 
 ## 1. Ausgangslage
 
-- **Problem:** Wenn ich mit Kollegen in die Berge gehe, zum Wandern oder zum Skifahren, weiss ich vorher nie genau, was mich der Tag am Schluss kostet. Anreise, Skipass oder Bergbahn, Mietausrüstung und Essen kommen schnell zusammen. Dazu kommt die Frage, ob Zug oder Auto günstiger ist. Das hängt davon ab, wie viele mitkommen und ob man ein Halbtax hat. Sparangebote wie die Friends-Tageskarte der SBB gibt es zwar, aber man kennt sie nur, wenn man zufällig davon hört. Die Infos sind auf viele Apps und Websites verteilt (SBB, Skigebiete, Google Maps, Splitwise), und keine rechnet den ganzen Tag pro Person aus.
+- **Problem:** Wenn ich mit Kollegen in die Berge gehe, zum Wandern oder zum Skifahren, weiss ich vorher nie genau, was mich der Tag am Schluss kostet. Anreise, Skipass oder Bergbahn, Mietausrüstung und Essen kommen schnell zusammen. Dazu kommt die Frage, ob Zug oder Auto günstiger ist. Das hängt davon ab, wie viele mitkommen und ob man ein Halbtax hat. Sparangebote wie die Friends-Tageskarte der SBB gibt es zwar, aber man kennt sie nur, wenn man zufällig davon hört. Die Infos sind auf viele Apps und Websites verteilt (SBB, Skigebiete, Google Maps, Splitwise), und ich muss die einzelnen Beträge selbst zusammentragen.
 - **Ziele:**
   - Vor dem Ausflug wissen, was der Tag ungefähr pro Person kostet
   - Sehen, woraus sich der Preis zusammensetzt und ob Zug oder Auto günstiger ist
@@ -74,10 +74,8 @@ Ich bin in den Phasen aus dem Unterricht vorgegangen. Hier sind die wichtigsten 
     - **Lena, 22, die Planerin:** organisiert in ihrem Freundeskreis meistens die Ausflüge und muss oft dem Geld hinterherrennen.
     - **Marco, 24, der Fahrer:** kann das Auto der Familie nehmen und weiss nicht, ob sich das gegenüber dem Zug lohnt.
 - **Wesentliche Erkenntnisse:**
-  - Es gibt gute Tools für Fahrplan, Route und Abrechnung, aber keines rechnet die Gesamtkosten eines Bergtags pro Person aus und vergleicht dabei Zug und Auto. Wanderlog kann Budget und Abrechnung für Gruppen, kennt aber keine Schweizer ÖV-Angebote.
+  - Die betrachteten Tools setzen unterschiedliche Schwerpunkte: Fahrplan, Route oder Abrechnung. Für meine Lösung steht die gemeinsame Sicht auf Tageskosten und Anreise im Mittelpunkt. Die Recherche ist keine vollständige Marktübersicht.
   - Je nachdem, wie man rechnet, ist mal der Zug und mal das Auto günstiger. Beispiel mit 4 Personen unter 25 und 200 km: Zug mit Friends-Tageskarte 20.– pro Person, Auto mit vollen Kosten nach TCS (74 Rp./km) 37.– pro Person, Auto nur mit Benzin ca. 4.30 pro Person.
-  - Laut SRF fahren 70 % am Wochenende mit dem Auto in die Berge, nur etwa ein Drittel mit dem ÖV.
-  - Wandern (56.9 %) und Skifahren (34.9 %) gehören zu den beliebtesten Sportarten in der Schweiz (Sport Schweiz 2020). Die Zielgruppe ist also gross.
   - Im Laufe des Projekts hat sich mein Fokus verschoben: Am Anfang ging es vor allem um die Gruppe und um Zug oder Auto. Beim Skizzieren habe ich gemerkt, dass der eigentliche Kern der persönliche Preis ist.
 
 ### 3.2 Sketch
@@ -150,7 +148,7 @@ flowchart TD
     H -->|Bestätigen| F
 ```
 
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup ist für das Handy gemacht (390 × 800 px) und hat elf Screens. Die wichtigste Aktion ist jeweils blau, Nebenaktionen sind zurückhaltender. Es gibt überall Zurück- und Abbrechen-Buttons, und vor dem Löschen wird nachgefragt. Der verlinkte Figma-Prototyp zeigt die Entwürfe. Ergänzende Screenshots für die Enddokumentation stehen noch aus.
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup ist für das Handy gemacht (390 × 800 px) und hat elf Screens. Die wichtigste Aktion ist jeweils blau, Nebenaktionen sind zurückhaltender. Es gibt überall Zurück- und Abbrechen-Buttons, und vor dem Löschen wird nachgefragt. Der verlinkte Figma-Prototyp zeigt die Entwürfe. Der [Vergleich zwischen Entwurf und Anwendung](docs/entwurfsvergleich.md) macht die übernommenen Entscheidungen und Anpassungen sichtbar.
 
 ### 3.4 Prototype
 
@@ -170,18 +168,18 @@ flowchart TD
 - **Struktur & Komponenten:** Die Seiten liegen in `src/routes`. `BergtagFormular` enthält die zwei Eingabeschritte. `Auswahl` und `Schrittanzeige` werden darin wiederverwendet. `Ergebnis`, `Preisaufteilung` und `VergleichZugAuto` stellen die Rechnung dar; `BergtagKarte` zeigt einen gespeicherten Plan in der Übersicht. Die Berechnung steht unabhängig von der Oberfläche in `src/lib/preis.js`, Datenbankzugriffe ausschliesslich in `src/lib/server`.
 - **Daten & Schnittstellen:** Die MongoDB-Collection `skigebiete` enthält sechs Ziele mit ausdrücklich als Beispielwerte bezeichneten Kostenansätzen. `bergtage` speichert die Eingaben, den berechneten Preis und Zeitpunkte. Erstellen und Ändern laufen über SvelteKit Form Actions. Preise werden auf dem Server neu berechnet und nicht aus dem Browser übernommen. Eine zufällige Browser-Kennung grenzt meine Pläne von anderen Browsern ab. Ohne Login gibt es keine geräteübergreifende Synchronisierung; beim Löschen der Cookies geht der Zugriff verloren.
 - **Deployment:** Die [App auf Netlify](https://bergtag-rechner.netlify.app) ist online und mit MongoDB Atlas verbunden. Ein eigener Datenbanknutzer hat ausschliesslich Lese-/Schreibrechte für die Projektdatenbank. Die Zugangsdaten sind als private Serverwerte hinterlegt und werden nicht im Repository gespeichert. Benutzer und Passwort werden getrennt von der Verbindungsadresse gelesen. Nach einem Push auf `main` erstellt Netlify die neue Version automatisch. Zwei Einrichtungsprobleme (fehlende Variablen und falsch als geheim eingeordnete öffentliche Bezeichner) sind im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md) festgehalten und behoben.
-- **Besondere Entscheidungen:** Die Modellpreise stehen mit allen Grenzen in [docs/preismodell.md](docs/preismodell.md). Sie sind keine aktuellen Tarife. Das Datum beeinflusst die Preise noch nicht. Der Online-Spartipp ist ein Rechenbeispiel mit 20 % Skipass-Rabatt, kein geprüftes Angebot. Ein gelöschter Plan wird in der Datenbank als gelöscht markiert und aus den Ansichten ausgeschlossen. Bei einem Datenbankfehler wird nichts als erfolgreich gespeichert ausgegeben.
-- **Technische Prüfung:** Sechs automatisierte Tests bestanden. `npm run check` meldete nach Korrekturen keine Fehler und keine Warnungen. Der Produktionsbuild wurde erstellt. Der vorbereitete Ablauf mit 130 → 118 → 83 Franken wurde lokal und anschliessend im Online-Browser geprüft: Speichern, Neuladen, Bearbeiten, Übersicht sowie abgebrochenes und bestätigtes Löschen. Auch der automatisierte Datenbanktest bestand gegen die Online-App, einschliesslich Zugriffsschutz gegenüber einem anderen Browser. Das ist eine Funktionsprüfung, keine Evaluation mit Nutzenden. Ein zusätzlicher automatisierter Server-Test prüft den vollständigen Datenbankablauf und die Abgrenzung zu einem anderen Browser. Details stehen im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md).
+- **Besondere Entscheidungen:** Die Modellpreise stehen mit allen Grenzen in [docs/preismodell.md](docs/preismodell.md). Die Gegenprüfung bei TCS, SBB und Flumserberg ist in den [Preisquellen](docs/preisquellen.md) festgehalten: Der Kilometeransatz ist belegt, die Gebietspreise bleiben Beispiele. Das Datum beeinflusst die Preise noch nicht. Der Online-Spartipp ist ein Rechenbeispiel mit 20 % Skipass-Rabatt, kein geprüftes Angebot. Ein gelöschter Plan wird in der Datenbank als gelöscht markiert und aus den Ansichten ausgeschlossen. Bei einem Datenbankfehler wird nichts als erfolgreich gespeichert ausgegeben.
+- **Technische Prüfung:** Sechs automatisierte Tests bestanden. `npm run check` meldete nach Korrekturen keine Fehler und keine Warnungen. Der Produktionsbuild wurde erstellt. Der vorbereitete Ablauf mit 130 → 118 → 83 Franken wurde lokal und anschliessend im Online-Browser geprüft: Speichern, Neuladen, Bearbeiten, Übersicht sowie abgebrochenes und bestätigtes Löschen. Auch der automatisierte Datenbanktest bestand gegen die Online-App, einschliesslich Zugriffsschutz gegenüber einem anderen Browser. Das ist eine Funktionsprüfung, keine Evaluation mit Nutzenden. Details stehen im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md).
 
 ### 3.5 Validate
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
 - **Getestete Version:** Für die Usability-Evaluation noch festzulegen. Die bisherigen technischen Prüfungen der Zwischenabgabe stehen im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md).
-- **Ziele der Prüfung:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Ziele der Prüfung:** Vorgesehen sind Verständlichkeit der Kostenaufteilung, selbstständiges Speichern und Ändern sowie das Erkennen der Beispielpreise. Die endgültige Planung folgt vor Woche 14.
 - **Vorgehen:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
 - **Stichprobe:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
-- **Aufgaben/Szenarien:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Aufgaben/Szenarien:** Vorläufig: einen Ski-Ausflug planen, eine günstigere Variante finden, speichern und später ändern. Das Szenario ist noch nicht mit Teilnehmenden durchgeführt worden.
 - **Kennzahlen & Beobachtungen:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
 - **Nachweise:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
 - **Zusammenfassung der Resultate:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
@@ -193,7 +191,7 @@ Für Übung 11 steht der durchgehende Hauptworkflow im Mittelpunkt. Zusätzliche
 
 ### 4.1 Software-Erweiterungen
 
-#### 4.1.1 [Titel der Erweiterung]
+#### 4.1.1 Keine zusätzliche Software-Erweiterung für diese Zwischenabgabe
 
 - **Beschreibung & Nutzen:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
 - **Abgrenzung zum Mindestumfang:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
@@ -203,7 +201,7 @@ Für Übung 11 steht der durchgehende Hauptworkflow im Mittelpunkt. Zusätzliche
 
 ### 4.2 Weitere Erweiterungen
 
-#### 4.2.1 [Titel der Erweiterung]
+#### 4.2.1 Keine zusätzliche methodische Erweiterung für diese Zwischenabgabe
 
 - **Beschreibung & Nutzen:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
 - **Abgrenzung zum Mindestumfang:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
@@ -238,11 +236,13 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 
 ### 6.3 Reflexion
 
-Mein grösster eigener Beitrag liegt bisher in der Idee und im Entwurf. Ich wusste aus meinen Ausflügen, welches Problem ich lösen wollte. Beim Skizzieren und nach dem Feedback wurde mir klarer, dass zuerst der persönliche Tagespreis sichtbar sein muss. Das Mockup half später, weil der Ablauf dadurch schon feststand.
+Die Idee und der Entwurf sind mein Ausgangspunkt für das Projekt. Ich wusste aus meinen Ausflügen, welches Problem ich lösen wollte. Beim Skizzieren und nach dem Feedback wurde mir klarer, dass zuerst der persönliche Tagespreis sichtbar sein muss. Das Mockup half später, weil der Ablauf dadurch schon feststand.
 
 Bei der Programmierung habe ich deutlich mehr Unterstützung gebraucht. Besonders bei SvelteKit, MongoDB und Netlify war eine Lösung nicht immer sofort passend. Zum Beispiel liess sich die App lokal bauen, während Netlify die Veröffentlichung noch stoppte. Erst die konkreten Fehlermeldungen zeigten, welche Einstellungen fehlten oder falsch eingeordnet waren. Für mich ist das ein Grund, Änderungen tatsächlich zu prüfen und nicht nur danach zu beurteilen, ob die Erklärung überzeugend klingt.
 
-Der geplante Ablauf funktioniert jetzt auch online. Trotzdem ist die App noch ein Prototyp: Die Preise sind Beispiele, und die Bedienbarkeit wurde noch nicht mit anderen Personen untersucht. Als Nächstes stehen diese Prüfung und mein eigenes weiteres Verständnis des Codes an. Ob die App anderen bei der Planung hilft, muss die Evaluation zeigen.
+Bei der Nachprüfung fiel ein Detail auf, das im ersten Stand unnötig war: Auch beim Wandern fragte das Formular nach Skimiete. Jetzt zeigt es nur die passenden Fragen. Ohne verfügbares Auto braucht es auch keine Personenzahl für eine Autofahrt. Solche Details sind für die Bedienung wichtiger als noch ein zusätzlicher Bildschirm.
+
+Der geplante Ablauf funktioniert jetzt auch online. Trotzdem ist die App noch ein Prototyp: Die Preise sind Beispiele, und die Bedienbarkeit wurde noch nicht mit anderen Personen untersucht. Vor der Evaluation muss ich besonders die Preisberechnung, die Speicherung und die Fehlerfälle im Code selbst erklären können. Für die nächste Überarbeitung sind deshalb die Tarifgrenzen und die Aufgaben für den Nutzertest entscheidend. Ob die App anderen bei der Planung hilft, muss die Evaluation zeigen.
 
 ## 7. Anhang [Optional]
 
@@ -250,7 +250,7 @@ Der geplante Ablauf funktioniert jetzt auch online. Trotzdem ist die App noch ei
   Die folgenden Quellen wurden im Rahmen der bisherigen Recherche gesammelt. Sie dienen als Hintergrund für die Problemstellung, bestehende Angebote und mögliche Kostenfaktoren. Die in der Anwendung verwendeten Modellpreise sind davon getrennt zu betrachten.
 
   - [SRF: Freizeitverkehr am Limit](https://www.srf.ch/news/wirtschaft/freizeitverkehr-am-limit-vom-auto-in-den-oev-wie-lassen-sich-schweizer-strassen-entlasten)
-  - [TCS: Kilometerkosten 2026](https://www.tcs.ch/de/der-tcs/presse/medienmitteilungen-2026/kilometerkosten-2026.php)
+  - [TCS: Kilometerkosten 2026, Medienmitteilung vom 06.01.2026](https://www.tcs.ch/assets/docs/presse/2026/250106-medienmitteilung-kilometerkosten.pdf)
   - [SBB: Friends-Tageskarte Jugend](https://sbb.ch/friends)
   - [SBB: Sparbillette](https://www.sbb.ch/de/abos-billette/billette-schweiz/sparbillette.html)
   - [Blick: Skipass-Preise 2025/26](https://www.blick.ch/wirtschaft/blick-vergleich-wo-steigen-jetzt-die-preise-so-teuer-wird-das-skifahren-in-den-groessten-schweizer-berggebieten-id21270831.html)
@@ -258,6 +258,8 @@ Der geplante Ablauf funktioniert jetzt auch online. Trotzdem ist die App noch ei
   - [Wanderlog: Travel budget & expense splitting](https://wanderlog.com/travel-budget-expense-splitting-app)
 
   **Bild im Figma-Mockup:** Quelle und Nutzungsrechte sind noch zu klären. Für die umgesetzte Webseite wurde eine eigene SVG-Bergillustration verwendet.
+
+- **Quellenprüfung zur Berechnung:** [Preisquellen mit Abrufdatum, Abgrenzung und offenen Annahmen](docs/preisquellen.md). Die älteren Recherchelinks oben sind Hintergrundmaterial und wurden nicht vollständig neu verifiziert.
 
 - **Testskript & Materialien:** Die technischen Prüfungen stehen im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md). Das Testskript und die Materialien für die Evaluation mit Nutzenden werden vor deren Durchführung ergänzt.
 - **Rohdaten/Auswertung:** Werden nach der Evaluation ergänzt. Bisher liegen daraus keine Ergebnisse vor.

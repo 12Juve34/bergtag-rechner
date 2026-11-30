@@ -31,10 +31,17 @@ Das Repository ist öffentlich. Es wird kein Testkonto benötigt. Gespeicherte P
 5. Eigene Ausrüstung wählen, neu berechnen und speichern: CHF 83.
 6. «Meine Bergtage» öffnen. Löschen zuerst abbrechen, danach bestätigen.
 
-Die Testresultate stehen im [Prüfprotokoll](pruefprotokoll-uebung11.md). Die Zahlen sind Beispielwerte, keine aktuellen Angebote. Die [Preisannahmen](preismodell.md) sind offengelegt.
+Die Testresultate stehen im [Prüfprotokoll](pruefprotokoll-uebung11.md). Die Zahlen sind Beispielwerte, keine aktuellen Angebote. Die [Quellenprüfung](preisquellen.md) unterscheidet belegte Ansätze von offenen Annahmen; der [Entwurfsvergleich](entwurfsvergleich.md) zeigt den Bezug zum Mockup. Die [Preisannahmen](preismodell.md) sind offengelegt.
 
 ## Was nach dieser Zwischenabgabe weitergeht
 
 Die Übung verlangt einen Zwischenstand, keine fertige Endabgabe. Die Evaluation mit Nutzenden, belastbare Preisbelege, die finale Dokumentation und das selbst gesprochene Video stehen noch aus. Dafür werden keine bereits erzielten Ergebnisse behauptet.
 
 **Noch zu tun:** Die beiden Links oben auf Moodle eintragen und die Abgabe bestätigen. Eine erfolgte Moodle-Abgabe ist hier noch nicht dokumentiert.
+
+## Zusätzliche Prüfung der Bedienung
+
+- Wandern wählen: Fragen nach Skimiete und Modell-Jugendpreis entfallen.
+- Kein Auto wählen: Personenzahl und Verkehrsmittelwahl entfallen; die Anreise ist per Zug.
+- Von Auto zurück auf «kein Auto» wechseln: Es bleibt keine unsichtbare Auto-Auswahl aktiv.
+- Datum: Der Hinweis am Feld erklärt, dass es den Plan bezeichnet und keinen tagesaktuellen Preis abruft.

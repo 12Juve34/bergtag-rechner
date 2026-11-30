@@ -28,13 +28,17 @@
   <p class="uebertitel">
     {preis.gebietName} · {werte.aktivitaet === 'ski' ? 'Skifahren' : 'Wandern'}
   </p>
-  <h1>Das kostet dein Bergtag</h1>
+  <h1>Dein Bergtag im Überblick</h1>
   <p>{datumText(werte.datum)} · ab {werte.start}</p>
   <div class="grosspreis">{geld(preis.total)}</div>
   <p>
     geschätzt pro Person · {werte.verkehr === 'zug'
       ? 'Anreise mit dem Zug'
       : 'Anreise mit dem Auto'}
+  </p>
+  <p class="klein">
+    Modellrechnung mit Beispielpreisen. Bitte prüfe die Tarife vor deinem
+    Ausflug.
   </p>
   <span class="plakette">
     {gespeichert ? 'Gespeicherter Plan' : 'Noch nicht gespeichert'}

@@ -2,7 +2,7 @@
 
 Im VS-Code-Terminal zuerst sicherstellen, dass der Ordner `bergtag-rechner` geöffnet ist. Einen laufenden Entwicklungsserver in diesem Terminal zuerst mit Ctrl+C beenden oder ein zweites Terminal öffnen.
 
-1. `npm install` installiert die im Lockfile festgelegten Pakete.
+1. `npm ci` installiert die im Lockfile festgelegten Pakete reproduzierbar.
 2. `.env.example` als `.env` kopieren. Lokal ist `mongodb://127.0.0.1:27017` vorgesehen; MongoDB muss laufen. Alternativ den eigenen Atlas-Zugang verwenden. `.env` ist ignoriert und gehört niemals auf GitHub.
 3. `npm run dev` starten und die angezeigte lokale Adresse öffnen.
 4. `npm test`, `npm run check` und `npm run build` prüfen Logik, Svelte-Dateien und Veröffentlichung.

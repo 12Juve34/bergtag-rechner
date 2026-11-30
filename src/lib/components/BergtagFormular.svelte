@@ -23,6 +23,10 @@
   $effect(() => {
     werte = { ...standard, ...initial, ...(form?.werte || {}) };
   });
+  // Ohne verfügbares Auto bleibt die Anreise beim Zug.
+  $effect(() => {
+    if (werte.auto === 'nein') werte.verkehr = 'zug';
+  });
   onMount(() => {
     schritt = 1;
   });
@@ -123,7 +127,12 @@
         bind:value={werte.datum}
         required
         aria-invalid={!!fehler.datum}
+        aria-describedby="datum-hinweis"
       />{#if fehler.datum}<p class="feldfehler">{fehler.datum}</p>{/if}
+      <p class="klein" id="datum-hinweis">
+        Das Datum gehört zu deinem Plan. Die Beispielpreise bleiben an allen
+        Tagen gleich.
+      </p>
       <label for="start">Dein Startort</label><select
         data-reise-feld
         id="start"
@@ -164,33 +173,39 @@
         ]}
         fehler={fehler.abo}
       />
-      <Auswahl
-        name="jugend"
-        titel="Bist du unter 25?"
-        bind:wert={werte.jugend}
-        optionen={[
-          ['ja', 'Ja'],
-          ['nein', 'Nein'],
-        ]}
-        fehler={fehler.jugend}
-      />
-      <p class="klein">
-        Unter 25 verwendet das Modell den Jugend-Skipass. Altersgrenzen
-        unterscheiden sich je nach Anbieter.
-      </p>
-      <Auswahl
-        name="ausruestung"
-        titel="Deine Ausrüstung"
-        bind:wert={werte.ausruestung}
-        optionen={[
-          ['mieten', 'Ski mieten'],
-          ['eigene', 'Eigene Ausrüstung'],
-        ]}
-        fehler={fehler.ausruestung}
-      />
-      {#if werte.aktivitaet === 'wandern'}<p class="klein">
-          Beim Wandern rechnen wir ohne Ausrüstungsmiete.
-        </p>{/if}
+      {#if werte.aktivitaet === 'ski'}
+        <Auswahl
+          name="jugend"
+          titel="Bist du unter 25?"
+          bind:wert={werte.jugend}
+          optionen={[
+            ['ja', 'Ja'],
+            ['nein', 'Nein'],
+          ]}
+          fehler={fehler.jugend}
+        />
+        <p class="klein">
+          Unter 25 verwendet das Modell den Jugend-Skipass. Altersgrenzen
+          unterscheiden sich je nach Anbieter.
+        </p>
+        <Auswahl
+          name="ausruestung"
+          titel="Deine Ausrüstung"
+          bind:wert={werte.ausruestung}
+          optionen={[
+            ['mieten', 'Ski mieten'],
+            ['eigene', 'Eigene Ausrüstung'],
+          ]}
+          fehler={fehler.ausruestung}
+        />
+      {:else}
+        <input type="hidden" name="jugend" value="nein" />
+        <input type="hidden" name="ausruestung" value="eigene" />
+        <p class="klein">
+          Beim Wandern ist eine Bergbahnfahrt eingerechnet. Ausrüstungsmiete
+          fällt weg.
+        </p>
+      {/if}
       <Auswahl
         name="essen"
         titel="Was gibt’s zum Essen?"
@@ -211,34 +226,46 @@
         ]}
         fehler={fehler.auto}
       />
-      <label for="personen">
-        Wie viele Personen fahren mit? (ein Auto)
-      </label><select id="personen" name="personen" bind:value={werte.personen}>
-        {#each [1, 2, 3, 4, 5] as n}<option value={String(n)}>
-            {n}
-            {n === 1 ? 'Person' : 'Personen'}
-          </option>{/each}
-      </select>{#if fehler.personen}<p class="feldfehler">
-          {fehler.personen}
-        </p>{/if}
-      <Auswahl
-        name="verkehr"
-        titel="Wie möchtest du anreisen?"
-        bind:wert={werte.verkehr}
-        optionen={werte.auto === 'ja'
-          ? [
-              ['zug', 'Mit dem Zug'],
-              ['auto', 'Mit dem Auto'],
-            ]
-          : [['zug', 'Mit dem Zug']]}
-        fehler={fehler.verkehr}
-      />
-      {#if werte.auto === 'nein' && werte.verkehr === 'auto'}<p
-          class="feldfehler"
+      {#if werte.auto === 'ja'}
+        <label for="personen">
+          Wie viele Personen fahren mit? (ein Auto)
+        </label><select
+          id="personen"
+          name="personen"
+          bind:value={werte.personen}
         >
-          Wähle «Mit dem Zug» oder gib ein verfügbares Auto an.
-        </p>{/if}
-      <input type="hidden" name="online" value={werte.online} />
+          {#each [1, 2, 3, 4, 5] as n}<option value={String(n)}>
+              {n}
+              {n === 1 ? 'Person' : 'Personen'}
+            </option>{/each}
+        </select>{#if fehler.personen}<p class="feldfehler">
+            {fehler.personen}
+          </p>{/if}
+      {:else}
+        <input type="hidden" name="personen" value={werte.personen} />
+      {/if}
+      {#if werte.auto === 'ja'}
+        <Auswahl
+          name="verkehr"
+          titel="Wie möchtest du anreisen?"
+          bind:wert={werte.verkehr}
+          optionen={werte.auto === 'ja'
+            ? [
+                ['zug', 'Mit dem Zug'],
+                ['auto', 'Mit dem Auto'],
+              ]
+            : [['zug', 'Mit dem Zug']]}
+          fehler={fehler.verkehr}
+        />
+      {:else}
+        <input type="hidden" name="verkehr" value="zug" />
+        <p class="klein">Ohne Auto rechnen wir mit der Anreise per Zug.</p>
+      {/if}
+      <input
+        type="hidden"
+        name="online"
+        value={werte.aktivitaet === 'ski' ? werte.online : 'nein'}
+      />
       <button class="primaer" disabled={beschaeftigt}>
         {beschaeftigt ? 'Wird berechnet …' : 'Bergtag berechnen →'}
       </button>

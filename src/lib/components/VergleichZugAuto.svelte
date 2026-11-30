@@ -31,8 +31,15 @@
     </div>
   </div>
   <p class="klein">
-    Auto: CHF 0.74/km als Modell für Gesamtkosten, plus Parkplatz. Die Kosten
-    werden auf alle Mitfahrenden verteilt. Der Zugpreis gilt für dich mit deinem
-    Abo.
+    Auto: CHF 0.74/km nach dem TCS-Richtwert 2026 für Gesamtkosten, plus
+    angenommenem Parkplatzpreis. Die Kosten werden auf alle Mitfahrenden
+    verteilt. Der Zugpreis gilt für dich mit deinem Abo.
+    <a
+      href="https://www.tcs.ch/assets/docs/presse/2026/250106-medienmitteilung-kilometerkosten.pdf"
+      target="_blank"
+      rel="noreferrer"
+    >
+      Quelle: TCS (PDF, öffnet in neuem Tab)
+    </a>
   </p>
 </section>
