@@ -30,6 +30,10 @@ Stand: 30.11.2026. Grundlage: Übung 11, Vorlesung 11 und vorhandene README mit 
 - Leere Liste, falsche ID, ungültige Angaben und nicht erreichbare Datenbank abfangen.
 - Separater Browser erhält keinen Zugriff auf fremde Pläne.
 
-## Noch erforderlich
+## Erreichter Stand
 
-MongoDB Atlas für Netlify; Zugang wird nicht aus einer lokalen MongoDB vorausgesetzt. Abgabe auf Moodle, echte Usability-Evaluation und selbst gesprochenes Video gehören nicht zu einer behaupteten technischen Fertigstellung.
+Die fünf Arbeitspakete sind für Übung 11 umgesetzt. MongoDB Atlas ist mit Netlify verbunden. Berechnen, Speichern, Neuladen, Bearbeiten und bestätigtes Löschen wurden online geprüft; die Resultate stehen im [Prüfprotokoll](pruefprotokoll-uebung11.md).
+
+## Abgabe und nächste Schritte
+
+Für die Zwischenabgabe werden der App-Link und die GitHub-URL auf Moodle benötigt; siehe [Abgabeübersicht](abgabe-uebung11.md). Die tatsächliche Moodle-Abgabe ist noch offen. Nutzerevaluation, aktuelle Preisbelege, spätere Erweiterungen und das selbst gesprochene Video gehören zur weiteren Projektarbeit.

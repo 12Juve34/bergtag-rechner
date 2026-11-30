@@ -96,7 +96,7 @@
       disabled={beschaeftigt}
     >
       {beschaeftigt
-        ? 'Wird gespeichert …'
+        ? 'Wird verarbeitet …'
         : bearbeiten
           ? 'Änderungen speichern'
           : 'Bergtag speichern'}

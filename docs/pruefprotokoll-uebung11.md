@@ -67,3 +67,9 @@ Der Testplan wurde nach dem Durchlauf als gelöscht markiert und bleibt nicht al
 `TEST_BASE_URL=https://bergtag-rechner.netlify.app npm run test:workflow` — **bestanden**. Enthalten: serverseitig ungültige Angaben ablehnen, Speichern, Lesen, Änderungen und Zugriff aus einem zweiten Browser verhindern, Neuberechnung speichern, Löschen ohne Bestätigung verhindern, bestätigtes Löschen und anschliessend 404. Die eigene Test-Browserkennung trennt diese Daten von normalen Nutzerplänen.
 
 Die geheimen Passwortwerte wurden für diese Prüfung nicht gelesen oder ausgegeben. Der erfolgreiche Abruf und die Schreiboperationen belegen die tatsächliche Verbindung. Die Testresultate sind technische Funktionsprüfungen, keine Evaluation mit echten Nutzenden.
+
+## Abschlusskontrolle der Zwischenabgabe
+
+Die Dokumentation wurde auf den Stand von Übung 11 gebracht: Ablaufdiagramm ergänzt, veraltete Atlas-Aufgabe im Umsetzungsplan korrigiert und Abgabeübersicht mit App-/Repository-Link erstellt. Die Reflexion ist gekürzt; eigene Entwurfsarbeit und technische Unterstützung bleiben getrennt beschrieben. Die Kapitelstruktur der README und lokale Dokumentationslinks wurden geprüft.
+
+Nach der kleinen Textkorrektur an der Ladeanzeige bestanden erneut alle sechs Berechnungstests, die Codeprüfung (0 Fehler, 0 Warnungen) und der Produktionsbuild. Die bisherige Anzeige beim Übernehmen eines Spartipps konnte fälschlich «Wird gespeichert» anzeigen. Sie lautet jetzt allgemein «Wird verarbeitet», da erst die spätere Speicheraktion einen Plan anlegt.

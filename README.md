@@ -43,7 +43,7 @@
 
 ## 2. Lösungsidee
 
-Der Bergtag-Rechner fragt mich ein paar persönliche Sachen und rechnet dann aus, was mein Bergtag realistisch kostet.
+Der Bergtag-Rechner fragt die wichtigsten Angaben zu meinem Ausflug ab und zeigt eine erste Kostenschätzung pro Person.
 
 - **Kernfunktionalität:**
   1. **Bergtag berechnen:** Ziel, Datum und Startort wählen → persönliche Angaben machen (Aktivität, Abo, unter 25, Ausrüstung eigene oder mieten, Essen, Auto, Anzahl Personen) → Ergebnis mit Preis pro Person, Aufteilung, Vergleich Zug vs. Auto und Spartipps
@@ -132,13 +132,29 @@ Oben von links: 1 Zug und Auto nebeneinander · 2 Schieberegler für die Anzahl 
   2. **Plan ändern:** Meine Bergtage → Bearbeiten → eigene Ausrüstung wählen → Änderungen speichern (83.–)
   3. **Plan löschen:** Meine Bergtage → Plan löschen → Bestätigung → leere Liste
 
-  _[Flowchart der drei Abläufe einfügen]_
+  Die drei umgesetzten Abläufe hängen so zusammen:
 
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup ist für das Handy gemacht (390 × 800 px) und hat elf Screens. Die wichtigste Aktion ist jeweils blau, Nebenaktionen sind zurückhaltender. Es gibt überall Zurück- und Abbrechen-Buttons, und vor dem Löschen wird nachgefragt. _[Screenshots mit kurzen Beschreibungen einfügen]_
+```mermaid
+flowchart TD
+    A[Startseite] --> B[Reise eingeben]
+    B --> C[Persönliche Angaben]
+    C --> D[Kosten berechnen]
+    D --> E[Ergebnis und Spartipp]
+    E -->|Spartipp übernehmen| D
+    E -->|Speichern| G[Gespeicherter Plan]
+    G --> F[Meine Bergtage]
+    F --> G
+    G -->|Bearbeiten| B
+    G --> H[Löschen bestätigen]
+    H -->|Abbrechen| G
+    H -->|Bestätigen| F
+```
+
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup ist für das Handy gemacht (390 × 800 px) und hat elf Screens. Die wichtigste Aktion ist jeweils blau, Nebenaktionen sind zurückhaltender. Es gibt überall Zurück- und Abbrechen-Buttons, und vor dem Löschen wird nachgefragt. Der verlinkte Figma-Prototyp zeigt die Entwürfe. Ergänzende Screenshots für die Enddokumentation stehen noch aus.
 
 ### 3.4 Prototype
 
-**Stand Übung 11, 30.11.2026:** Der Hauptworkflow ist lokal und auf Netlify umgesetzt und mit MongoDB Atlas geprüft. Berechnen, Speichern, Neuladen, Bearbeiten und Löschen funktionieren online. GitHub und Netlify sind verbunden; die README wird zusammen mit dem Code versioniert. Die Usability-Evaluation folgt separat in Woche 14.
+**Stand der Zwischenabgabe Übung 11, 30.11.2026:** Der Hauptworkflow ist lokal und auf Netlify umgesetzt und mit MongoDB Atlas geprüft. Berechnen, Speichern, Neuladen, Bearbeiten und Löschen funktionieren online. GitHub und Netlify sind verbunden; die README wird zusammen mit dem Code versioniert. Die Usability-Evaluation folgt in Woche 14. Die Anforderungen und Links für diese Zwischenabgabe sind in der [Abgabeübersicht](docs/abgabe-uebung11.md) zusammengefasst.
 
 #### 3.4.1. Entwurf (Design)
 
@@ -150,7 +166,7 @@ Oben von links: 1 Zug und Auto nebeneinander · 2 Schieberegler für die Anzahl 
 
 - **Technologie-Stack:** SvelteKit 3, Svelte 5 mit Runes, JavaScript und CSS. Für MongoDB verwende ich den offiziellen Node-Treiber. Für die Veröffentlichung ist `@sveltejs/adapter-netlify` eingerichtet. Damit enthält der Build auch die Serverfunktionen für Datenbankzugriffe und Formulare.
 - **Tooling:** Visual Studio Code, npm, Git/GitHub und Netlify. `npm test` prüft die Preisberechnung und Eingaben, `npm run check` die Svelte-Dateien und `npm run build` den Produktionsbuild. Eine kurze [Startanleitung](docs/lokal-starten.md) erklärt die Datenbankkonfiguration.
-- **Vorgehen bei der Implementierung:** Zuerst habe ich die Routen und den Hauptworkflow festgelegt. Danach folgten Preisberechnung, wiederverwendbare Komponenten und die MongoDB-Speicherung. Anschliessend habe ich Eingabeprüfung, Meldungen und die Oberfläche ergänzt. Der Stand wird in nachvollziehbaren Git-Versionen gesichert. Die technische Umsetzung ist mit KI-Unterstützung entstanden; Einzelheiten stehen in Kapitel 6 und im [KI-Protokoll](docs/ki-einsatz.md).
+- **Vorgehen bei der Implementierung:** Zuerst habe ich die Routen und den Hauptworkflow festgelegt. Danach folgten Preisberechnung, wiederverwendbare Komponenten und die MongoDB-Speicherung. Anschliessend habe ich Eingabeprüfung, Meldungen und die Oberfläche ergänzt. Der Stand wird in nachvollziehbaren Git-Versionen gesichert. Die Aufgabenverteilung und Unterstützung beschreibe ich in Kapitel 6.
 - **Struktur & Komponenten:** Die Seiten liegen in `src/routes`. `BergtagFormular` enthält die zwei Eingabeschritte. `Auswahl` und `Schrittanzeige` werden darin wiederverwendet. `Ergebnis`, `Preisaufteilung` und `VergleichZugAuto` stellen die Rechnung dar; `BergtagKarte` zeigt einen gespeicherten Plan in der Übersicht. Die Berechnung steht unabhängig von der Oberfläche in `src/lib/preis.js`, Datenbankzugriffe ausschliesslich in `src/lib/server`.
 - **Daten & Schnittstellen:** Die MongoDB-Collection `skigebiete` enthält sechs Ziele mit ausdrücklich als Beispielwerte bezeichneten Kostenansätzen. `bergtage` speichert die Eingaben, den berechneten Preis und Zeitpunkte. Erstellen und Ändern laufen über SvelteKit Form Actions. Preise werden auf dem Server neu berechnet und nicht aus dem Browser übernommen. Eine zufällige Browser-Kennung grenzt meine Pläne von anderen Browsern ab. Ohne Login gibt es keine geräteübergreifende Synchronisierung; beim Löschen der Cookies geht der Zugriff verloren.
 - **Deployment:** Die [App auf Netlify](https://bergtag-rechner.netlify.app) ist online und mit MongoDB Atlas verbunden. Ein eigener Datenbanknutzer hat ausschliesslich Lese-/Schreibrechte für die Projektdatenbank. Die Zugangsdaten sind als private Serverwerte hinterlegt und werden nicht im Repository gespeichert. Benutzer und Passwort werden getrennt von der Verbindungsadresse gelesen. Nach einem Push auf `main` erstellt Netlify die neue Version automatisch. Zwei Einrichtungsprobleme (fehlende Variablen und falsch als geheim eingeordnete öffentliche Bezeichner) sind im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md) festgehalten und behoben.
@@ -161,39 +177,39 @@ Oben von links: 1 Zug und Auto nebeneinander · 2 Schieberegler für die Anzahl 
 
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
-- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** _[folgt]_
-- **Vorgehen:** _[folgt]_
-- **Stichprobe:** _[folgt]_
-- **Aufgaben/Szenarien:** _[folgt]_
-- **Kennzahlen & Beobachtungen:** _[folgt]_
-- **Nachweise:** _[folgt]_
-- **Zusammenfassung der Resultate:** _[folgt]_
-- **Abgeleitete Verbesserungen:** _[folgt]_
+- **Getestete Version:** Für die Usability-Evaluation noch festzulegen. Die bisherigen technischen Prüfungen der Zwischenabgabe stehen im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md).
+- **Ziele der Prüfung:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Vorgehen:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Stichprobe:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Aufgaben/Szenarien:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Kennzahlen & Beobachtungen:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Nachweise:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Zusammenfassung der Resultate:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
+- **Abgeleitete Verbesserungen:** Noch offen; wird für die Evaluation in Woche 14 ergänzt.
 
 ## 4. Erweiterungen [Optional]
 
-Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
+Für Übung 11 steht der durchgehende Hauptworkflow im Mittelpunkt. Zusätzliche Erweiterungen sind noch nicht als solche ausgearbeitet. Die folgenden Felder bleiben für die spätere Endabgabe vorgesehen.
 
 ### 4.1 Software-Erweiterungen
 
 #### 4.1.1 [Titel der Erweiterung]
 
-- **Beschreibung & Nutzen:** _[folgt]_
-- **Abgrenzung zum Mindestumfang:** _[folgt]_
-- **Umsetzung:** _[folgt]_
-- **Nachweise:** _[folgt]_
-- **Bezug zur Evaluation:** _[folgt]_
+- **Beschreibung & Nutzen:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Abgrenzung zum Mindestumfang:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Umsetzung:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Nachweise:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Bezug zur Evaluation:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
 
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 [Titel der Erweiterung]
 
-- **Beschreibung & Nutzen:** _[folgt]_
-- **Abgrenzung zum Mindestumfang:** _[folgt]_
-- **Umsetzung:** _[folgt]_
-- **Nachweise:** _[folgt]_
-- **Bezug zur Evaluation:** _[folgt]_
+- **Beschreibung & Nutzen:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Abgrenzung zum Mindestumfang:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Umsetzung:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Nachweise:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
+- **Bezug zur Evaluation:** Für die Zwischenabgabe keine zusätzliche Erweiterung dokumentiert.
 
 ## 5. Projektorganisation [Optional]
 
@@ -207,28 +223,26 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 
 ### 6.1 KI-Tools
 
-- **Eingesetzte Tools:** Ich habe Claude von Anthropic und Codex eingesetzt. Die genaue Modellversion der Codex-Sitzung ist nicht dokumentiert.
-- **Zweck & Umfang:** Claude habe ich für Recherche, Textstruktur, Formulierungsentwürfe und Skizzenvorlagen genutzt. Mit Codex kamen technische Erklärungen und direkte Änderungen am Projekt hinzu. Bei Übung 11 umfasste das wesentliche Teile des Anwendungscodes, die MongoDB-Anbindung, Tests, Fehlerkorrekturen und Dokumentationsentwürfe.
-- **Eigene Leistung (Abgrenzung):** Die Projektidee beruht auf meinen Interessen und Erfahrungen. Themenwahl, Entscheidungen nach dem Feedback, Handskizzen und Figma-Mockup stammen von mir. Ich habe festgelegt, welche Funktionen die Anwendung benötigt und wie der Ablauf aussehen soll. Diese Entwürfe und Entscheidungen sind von der KI-Unterstützung bei der Programmierung zu unterscheiden. Eine prozentuale Aufteilung wurde nicht erfasst. Die Verantwortung für das Ergebnis und das Verständnis des verwendeten Codes liegt bei mir.
+- **Eingesetzte Tools:** Claude von Anthropic und Codex. Die genaue Modellversion der Codex-Sitzung ist nicht dokumentiert.
+- **Zweck & Umfang:** Claude habe ich für Recherche, Textentwürfe und Skizzenvorlagen verwendet. Bei Übung 11 habe ich Codex auch für die Programmierung eingesetzt. Dabei entstanden wesentliche Teile der Seiten, Komponenten, Datenbankanbindung und Tests sowie Entwürfe für die technische Dokumentation.
+- **Eigene Leistung (Abgrenzung):** Die Idee kommt aus meinen eigenen Erfahrungen mit Bergausflügen. Ich habe das Thema gewählt, die Zielgruppe und den gewünschten Ablauf festgelegt, Feedback aufgenommen, die Handskizzen gezeichnet und das Figma-Mockup erstellt. Diese Vorarbeiten haben bestimmt, was die App können soll. Bei der technischen Umsetzung kam umfangreiche KI-Unterstützung dazu. Ich bin dafür verantwortlich, den verwendeten Code zu verstehen und das Ergebnis zu prüfen.
 
-> **Hinweis zu Übung 10:** Das Figma-Mockup habe ich selbst erstellt. Dabei habe ich weder Figma Make noch andere KI-Funktionen von Figma verwendet. Die zuvor genutzten Skizzenvorlagen und Formulierungshilfen sind davon getrennt zu betrachten.
+> **Übung 10:** Mein Figma-Mockup habe ich selbst erstellt, ohne Figma Make und ohne andere KI-Funktionen von Figma. Frühere Hilfe bei Skizzenvorlagen und Formulierungen ist davon getrennt zu betrachten.
 
 ### 6.2 Vorgehen mit KI
 
-- **Arbeitsablauf & Aufgabenverteilung:** Meine Planung, Skizzen und das Mockup waren die Grundlage. Ich habe die Anforderungen vorgegeben und Rückfragen sowie Änderungswünsche eingebracht. Codex setzte darauf aufbauend wesentliche Teile der technischen Lösung direkt im Projekt um und führte technische Prüfungen aus. Die Zusammenarbeit umfasste somit Erklärungen, Codeänderungen und Prüfungen.
-- **Prompt-Vorgehen & Kontext:** Ich habe den Projektauftrag, die Übungsunterlagen und meine vorhandene Planung bereitgestellt. Wichtig waren mir ein vollständiger Hauptworkflow, eine verständliche Oberfläche und eine laufend gepflegte README. Konkrete Rückfragen und präzisierte Vorgaben halfen dabei, die Umsetzung an meiner Planung auszurichten.
-- **Konfiguration & Werkzeuge:** In [AGENTS.md](AGENTS.md) stehen die Projektregeln, Technologien und die Dateiablage. [docs/ki-einsatz.md](docs/ki-einsatz.md) ordnet die Unterstützung den einzelnen Arbeitsschritten zu. Code und Dokumentation werden gemeinsam mit Git und GitHub versioniert.
-- **Prüfung & Überarbeitung:** Die Rechnung wurde mit dem Beispiel aus meinem Mockup abgeglichen. Automatisierte Tests prüfen unter anderem Abos, Autokosten, Wandern und ungültige Eingaben. Zusätzlich wurde der Hauptworkflow lokal und online durchlaufen. Bei SvelteKit und Netlify waren Korrekturen notwendig. Die Ergebnisse und Grenzen stehen im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md). Diese technischen Prüfungen ersetzen keine Evaluation mit Nutzenden.
+- **Arbeitsablauf & Aufgabenverteilung:** Ausgangspunkt waren meine Skizzen und das Mockup. Ich habe die Anforderungen eingebracht und Rückmeldungen zur Umsetzung gegeben. Codex hat darauf aufbauend Code direkt im Projekt erstellt und geändert sowie technische Prüfungen ausgeführt.
+- **Prompt-Vorgehen & Kontext:** Ich habe den Auftrag, die Übungsunterlagen und meine Planung bereitgestellt. Wichtig waren mir die zwei Eingabeschritte, ein verständliches Ergebnis und das Speichern und Ändern von Bergtagen. Bei unklaren Antworten habe ich nachgefragt und meine Vorgaben genauer beschrieben.
+- **Konfiguration & Werkzeuge:** Die Projektregeln stehen in [AGENTS.md](AGENTS.md). Ergänzende Angaben zur Unterstützung enthält [docs/ki-einsatz.md](docs/ki-einsatz.md). Code und Dokumentation werden mit Git und GitHub gemeinsam versioniert.
+- **Prüfung & Überarbeitung:** Das Beispiel aus meinem Mockup war der erste Vergleich: 130 Franken, mit Spartipp 118 Franken und mit eigener Ausrüstung 83 Franken. Dazu kamen automatisierte Tests und ein Durchlauf der Anwendung lokal und online. Was geprüft wurde, steht im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md).
 
 ### 6.3 Reflexion
 
-Die Zusammenarbeit war besonders hilfreich, wenn eine konkrete Vorgabe oder Fehlermeldung vorlag. Mein Mockup gab beispielsweise eine überprüfbare Rechnung vor: 130 Franken, mit dem Modell-Spartipp 118 Franken und mit eigener Ausrüstung 83 Franken. Dadurch liess sich erkennen, ob die Umsetzung zum geplanten Ablauf passt.
+Mein grösster eigener Beitrag liegt bisher in der Idee und im Entwurf. Ich wusste aus meinen Ausflügen, welches Problem ich lösen wollte. Beim Skizzieren und nach dem Feedback wurde mir klarer, dass zuerst der persönliche Tagespreis sichtbar sein muss. Das Mockup half später, weil der Ablauf dadurch schon feststand.
 
-Ein Beispiel für ein technisches Problem waren die Umgebungsvariablen in SvelteKit 3. Die erste Fassung verwendete dafür nicht die passende Schnittstelle. Nach dem Abgleich mit der installierten Version und der Dokumentation wurde die Konfiguration korrigiert. Anschliessend bestand die Codeprüfung. Das zeigt mir, weshalb Codevorschläge zur tatsächlich verwendeten Version passen müssen.
+Bei der Programmierung habe ich deutlich mehr Unterstützung gebraucht. Besonders bei SvelteKit, MongoDB und Netlify war eine Lösung nicht immer sofort passend. Zum Beispiel liess sich die App lokal bauen, während Netlify die Veröffentlichung noch stoppte. Erst die konkreten Fehlermeldungen zeigten, welche Einstellungen fehlten oder falsch eingeordnet waren. Für mich ist das ein Grund, Änderungen tatsächlich zu prüfen und nicht nur danach zu beurteilen, ob die Erklärung überzeugend klingt.
 
-Auch bei Netlify reichte ein lokal erfolgreicher Build zunächst nicht aus. Dort fehlten anfangs Konfigurationswerte. Später wurden öffentliche Datenbankbezeichner fälschlich als geheime Werte behandelt. Die konkreten Fehlermeldungen halfen, diese Ursachen gezielt zu beheben. Danach funktionierten Berechnung und Speicherung auch online.
-
-Ich nehme daraus mit, Fragen und gewünschte Ergebnisse möglichst konkret zu beschreiben und Vorschläge anhand nachvollziehbarer Prüfungen zu beurteilen. Eine funktionierende Anwendung bedeutet noch nicht, dass alle fachlichen Annahmen stimmen: Die Preise sind weiterhin Modellwerte. Ob andere Personen den Ablauf verständlich finden, muss die spätere Evaluation zeigen. Den Code selbst erklären und Änderungen nachvollziehen zu können, bleibt meine Aufgabe.
+Der geplante Ablauf funktioniert jetzt auch online. Trotzdem ist die App noch ein Prototyp: Die Preise sind Beispiele, und die Bedienbarkeit wurde noch nicht mit anderen Personen untersucht. Als Nächstes stehen diese Prüfung und mein eigenes weiteres Verständnis des Codes an. Ob die App anderen bei der Planung hilft, muss die Evaluation zeigen.
 
 ## 7. Anhang [Optional]
 
