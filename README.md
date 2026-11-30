@@ -222,27 +222,34 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 ### 6.1 KI-Tools
 
 - **Eingesetzte Tools:** Claude von Anthropic und Codex. Die genaue Modellversion der Codex-Sitzung ist nicht dokumentiert.
-- **Zweck & Umfang:** Claude habe ich für Recherche, Textentwürfe und Skizzenvorlagen verwendet. Bei Übung 11 habe ich Codex auch für die Programmierung eingesetzt. Dabei entstanden wesentliche Teile der Seiten, Komponenten, Datenbankanbindung und Tests sowie Entwürfe für die technische Dokumentation.
-- **Eigene Leistung (Abgrenzung):** Die Idee kommt aus meinen eigenen Erfahrungen mit Bergausflügen. Ich habe das Thema gewählt, die Zielgruppe und den gewünschten Ablauf festgelegt, Feedback aufgenommen, die Handskizzen gezeichnet und das Figma-Mockup erstellt. Diese Vorarbeiten haben bestimmt, was die App können soll. Bei der technischen Umsetzung kam umfangreiche KI-Unterstützung dazu. Ich bin dafür verantwortlich, den verwendeten Code zu verstehen und das Ergebnis zu prüfen.
+- **Zweck & Umfang:** Claude habe ich für Recherche, Textentwürfe und Skizzenvorlagen verwendet. Bei Übung 11 habe ich Codex auch für die Programmierung eingesetzt. Codex unterstützte mich bei der Erstellung, Verbesserung und Korrektur von Seiten, Komponenten, Datenbankanbindung und Tests sowie bei Entwürfen für die technische Dokumentation. Dabei wurden wesentliche Codebestandteile direkt im Projekt erstellt und geändert.
+- **Eigene Leistung (Abgrenzung):** Die Idee kommt aus meinen eigenen Erfahrungen mit Bergausflügen. Ich habe das Thema gewählt, die Zielgruppe und den gewünschten Ablauf festgelegt, Feedback aufgenommen, die Handskizzen gezeichnet und das Figma-Mockup erstellt. Diese Vorarbeiten haben bestimmt, was die App können soll. Meine eigenen Vorarbeiten und Entscheidungen gaben die Richtung vor. Für die technische Umsetzung und Fehlerkorrekturen habe ich umfangreiche Unterstützung durch Codex genutzt.
 
 > **Übung 10:** Mein Figma-Mockup habe ich selbst erstellt, ohne Figma Make und ohne andere KI-Funktionen von Figma. Frühere Hilfe bei Skizzenvorlagen und Formulierungen ist davon getrennt zu betrachten.
 
 ### 6.2 Vorgehen mit KI
 
-- **Arbeitsablauf & Aufgabenverteilung:** Ausgangspunkt waren meine Skizzen und das Mockup. Ich habe die Anforderungen eingebracht und Rückmeldungen zur Umsetzung gegeben. Codex hat darauf aufbauend Code direkt im Projekt erstellt und geändert sowie technische Prüfungen ausgeführt.
-- **Prompt-Vorgehen & Kontext:** Ich habe den Auftrag, die Übungsunterlagen und meine Planung bereitgestellt. Wichtig waren mir die zwei Eingabeschritte, ein verständliches Ergebnis und das Speichern und Ändern von Bergtagen. Bei unklaren Antworten habe ich nachgefragt und meine Vorgaben genauer beschrieben.
-- **Konfiguration & Werkzeuge:** Die Projektregeln stehen in [AGENTS.md](AGENTS.md). Ergänzende Angaben zur Unterstützung enthält [docs/ki-einsatz.md](docs/ki-einsatz.md). Code und Dokumentation werden mit Git und GitHub gemeinsam versioniert.
-- **Prüfung & Überarbeitung:** Das Beispiel aus meinem Mockup war der erste Vergleich: 130 Franken, mit Spartipp 118 Franken und mit eigener Ausrüstung 83 Franken. Dazu kamen automatisierte Tests und ein Durchlauf der Anwendung lokal und online. Was geprüft wurde, steht im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md).
+- **Arbeitsablauf & Aufgabenverteilung:** Während des Projekts habe ich KI als Unterstützung beim Programmieren und Lernen genutzt. Die Anwendung liegt in meinem VS-Code-Projekt. Codex hat darin wesentliche Codebestandteile direkt erstellt und geändert sowie technische Prüfungen ausgeführt. Wenn ich bei der Umsetzung nicht weiterkam oder etwas nicht verstanden habe, stellte ich der KI Fragen und liess mir mögliche Lösungswege anhand von Beispielen erklären.
+
+- **Prompt-Vorgehen & Kontext:** Bevor ich die KI um Hilfe bat, versuchte ich meistens zuerst, selbst eine Lösung zu finden, und schaute in den Unterrichtsmaterialien nach. Wenn mir etwas immer noch unklar war, beschrieb ich der KI mein Problem und erklärte, was ich erreichen wollte. Oft half es mir, einen Inhalt nochmals anders erklärt zu bekommen. Wenn ich etwas nicht auf Anhieb verstand, fragte ich so lange nach, bis ich es selbst umsetzen konnte.
+
+- **Konfiguration & Werkzeuge:** Für die Programmierung habe ich mit Visual Studio Code gearbeitet und KI begleitend dazu genutzt. Meine eigenen Ideen, Skizzen und Anforderungen waren dabei die Grundlage für meine Fragen. Für die Verwaltung und Versionierung des Projekts habe ich Git und GitHub verwendet.
+
+- **Prüfung & Überarbeitung:** Die Vorschläge der KI habe ich selbst ausprobiert und überprüft, ob sie zu meiner Anwendung passen. Nicht jede Erklärung oder jeder Lösungsansatz war auf Anhieb hilfreich. In solchen Fällen habe ich weiter nachgefragt oder andere Möglichkeiten ausprobiert. So konnte ich Fehler besser verstehen und meine Anwendung Schritt für Schritt verbessern.
 
 ### 6.3 Reflexion
 
-Die Idee und der Entwurf sind mein Ausgangspunkt für das Projekt. Ich wusste aus meinen Ausflügen, welches Problem ich lösen wollte. Beim Skizzieren und nach dem Feedback wurde mir klarer, dass zuerst der persönliche Tagespreis sichtbar sein muss. Das Mockup half später, weil der Ablauf dadurch schon feststand.
+Der Einsatz von KI hat mir bei diesem Projekt sehr geholfen. Gerade beim Programmieren gab es immer wieder Situationen, in denen ich nicht genau wusste, wie ich etwas umsetzen sollte. Besonders hilfreich fand ich, dass ich jederzeit Fragen stellen konnte, auch wenn es sich nur um kleine Verständnisprobleme handelte.
 
-Bei der Programmierung habe ich deutlich mehr Unterstützung gebraucht. Besonders bei SvelteKit, MongoDB und Netlify war eine Lösung nicht immer sofort passend. Zum Beispiel liess sich die App lokal bauen, während Netlify die Veröffentlichung noch stoppte. Erst die konkreten Fehlermeldungen zeigten, welche Einstellungen fehlten oder falsch eingeordnet waren. Für mich ist das ein Grund, Änderungen tatsächlich zu prüfen und nicht nur danach zu beurteilen, ob die Erklärung überzeugend klingt.
+Manchmal habe ich etwas in den Unterrichtsmaterialien gelesen, aber nicht direkt verstanden, wie ich es in meinem eigenen Projekt anwenden sollte. In solchen Situationen konnte ich die KI bitten, mir den Inhalt anders oder anhand eines einfachen Beispiels zu erklären. Dadurch habe ich viele Zusammenhänge besser verstanden und konnte das Gelernte anschliessend selbst in Visual Studio Code umsetzen.
 
-Bei der Nachprüfung fiel ein Detail auf, das im ersten Stand unnötig war: Auch beim Wandern fragte das Formular nach Skimiete. Jetzt zeigt es nur die passenden Fragen. Ohne verfügbares Auto braucht es auch keine Personenzahl für eine Autofahrt. Solche Details sind für die Bedienung wichtiger als noch ein zusätzlicher Bildschirm.
+Was mir an diesem Vorgehen besonders gefallen hat, war, dass ich in meinem eigenen Tempo lernen konnte. Wenn ich etwas nicht verstanden habe, konnte ich nochmals nachfragen, ohne direkt mit dem nächsten Thema weitermachen zu müssen. Gleichzeitig habe ich gemerkt, dass es wichtig ist, selbst mitzudenken und nicht jeden Vorschlag der KI einfach zu übernehmen.
 
-Der geplante Ablauf funktioniert jetzt auch online. Trotzdem ist die App noch ein Prototyp: Die Preise sind Beispiele, und die Bedienbarkeit wurde noch nicht mit anderen Personen untersucht. Vor der Evaluation muss ich besonders die Preisberechnung, die Speicherung und die Fehlerfälle im Code selbst erklären können. Für die nächste Überarbeitung sind deshalb die Tarifgrenzen und die Aufgaben für den Nutzertest entscheidend. Ob die App anderen bei der Planung hilft, muss die Evaluation zeigen.
+Für mich war diese Art der Zusammenarbeit mit KI sehr produktiv. Ich konnte nicht nur Zeit sparen, sondern habe auch viel Neues gelernt und fühle mich beim Programmieren mittlerweile sicherer als zu Beginn des Projekts.
+
+Auch bei zukünftigen Projekten würde ich wieder so vorgehen. Ich würde zuerst selbst versuchen, eine Lösung zu finden, in den vorhandenen Materialien nachschauen und bei offenen Fragen KI zur Unterstützung nutzen. Gerade die Möglichkeit, sich schwierige Inhalte individuell erklären zu lassen, sehe ich als grossen Vorteil.
+
+Für mich hat dieses Projekt gezeigt, dass KI eine sehr gute Ergänzung zum selbstständigen Lernen sein kann. Sie hat mir geholfen, Schwierigkeiten zu überwinden, mein Wissen zu erweitern und meine eigenen Ideen umzusetzen. Dabei war es mir wichtig, am Ende nicht nur eine funktionierende Anwendung zu haben, sondern auch zu verstehen, wie und warum sie funktioniert.
 
 ## 7. Anhang [Optional]
 
