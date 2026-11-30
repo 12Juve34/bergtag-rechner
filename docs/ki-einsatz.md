@@ -19,6 +19,10 @@ Die Idee für den Bergtag-Rechner kommt aus meinen eigenen Interessen und Erfahr
 
 Auch die Nacharbeit an Formular, Quellenprüfung und Dokumentation wurde mit Codex umgesetzt. Dabei wurden unpassende Fragen entfernt, Quellen gegengeprüft und der Entwurfsbezug genauer dokumentiert. Die Unterstützung ging über einzelne Codebeispiele hinaus. Eine prozentuale Aufteilung wurde nicht erfasst. Die genaue Modellversion der Codex-Sitzung ist nicht dokumentiert.
 
+## Meine anschliessende Überarbeitung
+
+Nach dem ersten, mit Codex erstellten technischen Stand habe ich fast die gesamte Anwendung selbst nochmals in Visual Studio Code umgesetzt. Bei Fehlern und Unklarheiten habe ich KI für Erklärungen und Korrekturvorschläge genutzt. Die oben beschriebene direkte Codeerstellung und die automatisierten Prüfungen betreffen den zuvor gemeinsam erarbeiteten Stand; sie gehören weiterhin zur Entstehung des Projekts.
+
 ## Erfahrungen aus Übung 11
 
 - **Hilfreich:** Der Ablauf aus meinem Mockup war konkret überprüfbar. Die Rechnung mit 130 → 118 → 83 Franken liess sich sowohl in Tests als auch in der Anwendung nachvollziehen.
