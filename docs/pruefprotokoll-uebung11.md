@@ -35,15 +35,35 @@ Beim ersten Testlauf wurde ein HTML-Redirect erwartet, ohne das HTML-Antwortform
 
 ## Noch offen
 
-- MongoDB Atlas einrichten und die geheime Verbindung bei Netlify hinterlegen.
-- Erfolgreichen Netlify-Deploy und den ganzen Ablauf online nachweisen.
 - Eigene Prüfung durch Paolo und spätere Usability-Evaluation.
 - Preisansätze recherchieren und mit konkreten Quellen prüfen; die jetzigen Werte sind Modellwerte.
 
 ## Erster Netlify-Deploy
 
-Der automatische Deploy von `0be3f91` wurde gestartet, scheiterte aber mit `env_invalid`: Auf Netlify waren MONGODB_URI und MONGODB_DB noch nicht gesetzt. Lokal waren diese Werte vorhanden, weshalb der lokale Build diesen Fall nicht abdeckte. Die Variablendefinition wurde mit einem leeren URI-Standard und dem Datenbanknamen als Standard ergänzt. Die App meldet eine fehlende Datenbank erst beim Abruf; der Build benötigt keine Verbindung. Der korrigierte Build wird zusätzlich ohne .env geprüft.
+Der automatische Deploy von `0be3f91` wurde gestartet, scheiterte aber mit `env_invalid`: Auf Netlify waren MONGODB_URI und MONGODB_DB noch nicht gesetzt. Lokal waren diese Werte vorhanden, weshalb der lokale Build diesen Fall nicht abdeckte. Die Variablendefinition wurde mit einem leeren URI-Standard und dem Datenbanknamen als Standard ergänzt. Die App meldet eine fehlende Datenbank erst beim Abruf; der Build benötigt keine Verbindung. Der korrigierte Build wurde zusätzlich ohne .env erfolgreich geprüft.
 
 ## Datenbankvariablen und Netlify-Geheimnisprüfung
 
-Nach dem Eintragen des Passworts wurde neu deployt. Der Build selbst gelang, die anschliessende Geheimnisprüfung meldete aber den Datenbanknamen und Benutzernamen: Beide waren als Secret importiert worden, obwohl sie als normale Bezeichner bereits im Repository vorkommen. Netlify lässt die Secret-Kennzeichnung nachträglich nicht im Bearbeitungsformular ändern. Deshalb wurden ausschliesslich `MONGODB_DB` und `MONGODB_USER` von diesem Wertvergleich ausgenommen. Passwort und Verbindungsadresse bleiben geschützt, die Geheimnisprüfung bleibt aktiv. Der Online-Durchlauf folgt nach dem korrigierten Deploy.
+Nach dem Eintragen des Passworts wurde neu deployt. Der Build selbst gelang, die anschliessende Geheimnisprüfung meldete aber den Datenbanknamen und Benutzernamen: Beide waren als Secret importiert worden, obwohl sie als normale Bezeichner bereits im Repository vorkommen. Netlify lässt die Secret-Kennzeichnung nachträglich nicht im Bearbeitungsformular ändern. Deshalb wurden ausschliesslich `MONGODB_DB` und `MONGODB_USER` von diesem Wertvergleich ausgenommen. Passwort und Verbindungsadresse bleiben geschützt, die Geheimnisprüfung bleibt aktiv. Der Online-Durchlauf bestand nach dem korrigierten Deploy; siehe unten.
+
+## Abschliessender Online-Durchlauf
+
+Am 30.11.2026 auf `https://bergtag-rechner.netlify.app` mit MongoDB Atlas. Der Ablauf wurde in der tatsächlichen Browseroberfläche durchgeführt:
+
+| Schritt                                                                        | Ergebnis                                       |
+| ------------------------------------------------------------------------------ | ---------------------------------------------- |
+| Ziele laden                                                                    | Sechs Ziele aus Atlas verfügbar                |
+| Flumserberg, 12.12.2026, Zürich, Ski, kein Abo, unter 25, Miete, Picknick, Zug | CHF 130                                        |
+| Modell-Spartipp                                                                | CHF 118, Skipass CHF 48                        |
+| Speichern                                                                      | Erfolgsmeldung und gespeicherter Plan          |
+| Browser neu laden                                                              | Gespeicherter Plan mit CHF 118 bleibt erhalten |
+| Eigene Ausrüstung wählen, neu berechnen, speichern                             | CHF 83 und Erfolgsmeldung                      |
+| Löschen abbrechen                                                              | Plan bleibt erhalten                           |
+| Meine Bergtage                                                                 | Geänderter Plan mit CHF 83 aus Atlas sichtbar  |
+| Löschen bestätigen                                                             | Erfolgsmeldung und leere Liste                 |
+
+Der Testplan wurde nach dem Durchlauf als gelöscht markiert und bleibt nicht als sichtbarer Nutzerplan stehen. Die folgenden Online-Tests wurden zusätzlich ausgeführt:
+
+`TEST_BASE_URL=https://bergtag-rechner.netlify.app npm run test:workflow` — **bestanden**. Enthalten: serverseitig ungültige Angaben ablehnen, Speichern, Lesen, Änderungen und Zugriff aus einem zweiten Browser verhindern, Neuberechnung speichern, Löschen ohne Bestätigung verhindern, bestätigtes Löschen und anschliessend 404. Die eigene Test-Browserkennung trennt diese Daten von normalen Nutzerplänen.
+
+Die geheimen Passwortwerte wurden für diese Prüfung nicht gelesen oder ausgegeben. Der erfolgreiche Abruf und die Schreiboperationen belegen die tatsächliche Verbindung. Die Testresultate sind technische Funktionsprüfungen, keine Evaluation mit echten Nutzenden.
