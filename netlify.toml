@@ -3,3 +3,6 @@
   publish = "build"
 [build.environment]
   NODE_VERSION = "24"
+  # Beide Werte sind öffentliche Bezeichner, keine Zugangsschlüssel.
+  # Passwort und Verbindungsadresse werden weiterhin auf Geheimnisse geprüft.
+  SECRETS_SCAN_OMIT_KEYS = "MONGODB_DB,MONGODB_USER"

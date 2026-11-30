@@ -43,3 +43,7 @@ Beim ersten Testlauf wurde ein HTML-Redirect erwartet, ohne das HTML-Antwortform
 ## Erster Netlify-Deploy
 
 Der automatische Deploy von `0be3f91` wurde gestartet, scheiterte aber mit `env_invalid`: Auf Netlify waren MONGODB_URI und MONGODB_DB noch nicht gesetzt. Lokal waren diese Werte vorhanden, weshalb der lokale Build diesen Fall nicht abdeckte. Die Variablendefinition wurde mit einem leeren URI-Standard und dem Datenbanknamen als Standard ergänzt. Die App meldet eine fehlende Datenbank erst beim Abruf; der Build benötigt keine Verbindung. Der korrigierte Build wird zusätzlich ohne .env geprüft.
+
+## Datenbankvariablen und Netlify-Geheimnisprüfung
+
+Nach dem Eintragen des Passworts wurde neu deployt. Der Build selbst gelang, die anschliessende Geheimnisprüfung meldete aber den Datenbanknamen und Benutzernamen: Beide waren als Secret importiert worden, obwohl sie als normale Bezeichner bereits im Repository vorkommen. Netlify lässt die Secret-Kennzeichnung nachträglich nicht im Bearbeitungsformular ändern. Deshalb wurden ausschliesslich `MONGODB_DB` und `MONGODB_USER` von diesem Wertvergleich ausgenommen. Passwort und Verbindungsadresse bleiben geschützt, die Geheimnisprüfung bleibt aktiv. Der Online-Durchlauf folgt nach dem korrigierten Deploy.
