@@ -1,23 +1,44 @@
 # KI-Einsatz
 
-## Bisher
+Stand: 30.11.2026. Diese Übersicht ergänzt Kapitel 6 der [Projektdokumentation](../README.md#6-ki-deklaration).
 
-Laut meiner bisherigen README habe ich Claude für Recherche, Formulierungen, Skizzenvorlagen und den README-Entwurf eingesetzt. Themenwahl, Handskizzen und Figma-Mockup sind dort als meine eigene Leistung beschrieben.
+## Eigene Grundlagen
 
-## 30.11.2026: Übung 11
+Meine Projektidee, die Themenwahl und die Entscheidungen nach dem Feedback bilden die Grundlage des Bergtag-Rechners. Die Handskizzen und das Figma-Mockup stammen von mir. Der gewünschte Ablauf mit zwei Eingabeschritten, Ergebnis und gespeicherten Bergtagen war bereits in meiner Planung beschrieben.
 
-Ich habe Codex für die technische Umsetzung meines Bergtag-Rechners eingesetzt. Grundlage waren meine Projektidee, die bestehende README, der dort beschriebene Figma-Ablauf sowie Übung und Vorlesung 11. Ich habe den Umfang auf diese Übung begrenzt und verlangt, dass die README mitgeführt wird.
+> **Übung 10:** Das Mockup wurde selbst in Figma erstellt. Figma Make und andere KI-Funktionen von Figma wurden dafür nicht verwendet. Frühere KI-Hilfe bei Skizzenvorlagen und Formulierungen ist davon getrennt zu betrachten.
 
-**Unterstützung:** Anwendungscode, MongoDB-Anbindung, Tests und technische Dokumentation wurden wesentlich mit Codex erstellt. Die genaue Modellkennung der Sitzung ist nicht verifiziert. Werkzeuge waren VS Code, Codex, npm, Git und Browserprüfung; veröffentlicht wurde über das bestehende Netlify-Projekt.
+## Wofür ich KI eingesetzt habe
 
-**Was funktioniert hat:** Das Mockup-Beispiel war konkret prüfbar: 130 Franken, mit Modell-Spartipp 118 Franken und ohne Mietausrüstung 83 Franken. Die ersten sechs Berechnungstests und der lokale Browserablauf bestanden. Speichern, Neuladen, Bearbeiten und Löschen wurden lokal mit MongoDB geprüft.
+| Bereich                 | Unterstützung                                                                                                              | Abgrenzung                                                                                                |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Recherche und Texte     | Claude für Recherche, Struktur, Formulierungsentwürfe und Skizzenvorlagen                                                  | Produktidee, Themenwahl, Handskizzen und Mockup stammen von mir.                                          |
+| Technische Umsetzung    | Codex für Erklärungen und wesentliche direkte Codeänderungen an Seiten, Komponenten, Preisberechnung und MongoDB-Anbindung | Meine Planung und Vorgaben bestimmten die benötigten Funktionen und den Ablauf.                           |
+| Fehlersuche und Prüfung | Codex für Diagnose, Korrekturen, automatisierte Tests und technische Browserprüfungen                                      | Die dokumentierten Ergebnisse sind Funktionsprüfungen, keine Evaluation mit Nutzenden.                    |
+| Dokumentation           | KI-Entwürfe für technische Beschreibungen, Prüfprotokoll und README                                                        | Die Dokumentation muss dem tatsächlichen Projektstand entsprechen; die Verantwortung dafür liegt bei mir. |
 
-**Was korrigiert werden musste:** Der erste Anlauf blieb zu lange bei der Bestandsaufnahme. Ich habe einen Neustart verlangt. Die erste Codeprüfung zeigte ausserdem falsche bzw. veraltete Imports für Umgebungsvariablen in SvelteKit 3. Nach Abgleich mit der installierten Version wurde die Konfiguration korrigiert. Anschliessend meldete die Codeprüfung keine Fehler oder Warnungen.
+Eine belastbare prozentuale Aufteilung wurde nicht erfasst. Die technische Unterstützung ging über einzelne Beispiele hinaus. Die genaue Modellversion der Codex-Sitzung ist nicht dokumentiert.
 
-**Meine Prüfung und offene Punkte:** Ich muss den entstandenen Code selbst verstehen und die finale Dokumentation prüfen. Atlas ist verbunden; ich habe Anmeldung und Passworteingaben selbst übernommen. Der vollständige Online-Durchlauf und der automatische Server-Test gegen Netlify bestanden. Es wurde keine Usability-Evaluation mit Personen durchgeführt und keine solche Beobachtung erfunden. Preise sind ausdrücklich Beispielwerte. Die Resultate stehen in `pruefprotokoll-uebung11.md`.
+## Konkrete technische Fragen und Lösungen
 
-## Abschluss der Online-Prüfung
+### Passt die Rechnung zum geplanten Ablauf?
 
-Die Online-App wurde mit Atlas verbunden. Ich habe das neue Datenbankpasswort selbst in Atlas festgelegt und danach ausschliesslich in das vorbereitete geheime Production-Feld in Netlify eingetragen. Es wurde nicht im Chat geteilt oder ins Repository geschrieben.
+Das vorbereitete Flumserberg-Beispiel ergab 130 Franken. Der Modell-Spartipp reduzierte den Skipass und damit den Gesamtpreis auf 118 Franken. Mit eigener Ausrüstung entfielen die Mietkosten, das Ergebnis betrug 83 Franken. Diese Werte wurden in automatisierten Tests sowie lokal und online im Browser geprüft.
 
-Beim ersten Deploy mit den Variablen blockierte die Geheimnisprüfung, weil auch der bereits öffentliche Datenbankname und Benutzername als Secret markiert waren. Die Ausnahme ist auf diese beiden Bezeichner begrenzt; für Passwort und Verbindungsadresse bleibt die Prüfung aktiv. Danach bestanden der tatsächliche Browserablauf und `TEST_BASE_URL=https://bergtag-rechner.netlify.app npm run test:workflow`. Es wurde ausschliesslich Übung 11 umgesetzt, keine späteren Produkt-Erweiterungen oder Nutzerevaluation.
+### Warum funktioniert eine Konfiguration nicht sofort?
+
+Bei den Umgebungsvariablen passte die erste Lösung nicht zur installierten SvelteKit-Version. Nach dem Abgleich mit Version und Dokumentation wurde die Schnittstelle angepasst. Die anschliessende Codeprüfung meldete keine Fehler oder Warnungen. Daraus ergibt sich für mich, Versionsangaben und Fehlermeldungen bei technischen Fragen immer mitzuliefern.
+
+### Warum klappt der lokale Build, die Veröffentlichung aber noch nicht?
+
+Netlify fehlten zunächst Datenbankvariablen. Danach blockierte die Geheimnisprüfung wegen bereits öffentlicher Datenbankbezeichner. Die konkreten Deploymeldungen zeigten die jeweilige Ursache. Nach gezielten Korrekturen gelang die Veröffentlichung. Die Prüfung für tatsächliche Geheimnisse blieb aktiv.
+
+## Prüfung und Grenzen
+
+- Sechs automatisierte Berechnungs- und Validierungstests bestanden.
+- Codeprüfung und Produktionsbuild waren erfolgreich.
+- Berechnen, Speichern, Neuladen, Bearbeiten und bestätigtes Löschen wurden lokal und online geprüft.
+- Ein zusätzlicher Online-Test bestätigte, dass ein anderer Browser fremde Pläne weder lesen noch verändern kann.
+- Die Preise sind Beispielwerte. Aktuelle Tarife und eine Evaluation mit Nutzenden sind damit nicht nachgewiesen.
+
+Die vollständigen technischen Nachweise stehen im [Prüfprotokoll für Übung 11](pruefprotokoll-uebung11.md). Meine eigene abschliessende Prüfung des Codes und der Dokumentation gehört weiterhin zur Vorbereitung der Endabgabe.

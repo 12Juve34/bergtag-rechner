@@ -1,6 +1,6 @@
 # Technische Prüfung für Übung 11
 
-Datum: 30.11.2026. Durchführung mit Codex; keine Usability-Evaluation.
+Datum: 30.11.2026. Technische Funktionsprüfung; keine Usability-Evaluation. Angaben zur KI-Unterstützung stehen in [KI-Einsatz](ki-einsatz.md).
 
 ## Automatisierte Prüfung
 
