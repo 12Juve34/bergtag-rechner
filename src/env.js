@@ -5,4 +5,6 @@ import { defineEnvVars } from '@sveltejs/kit/env';
 export const variables = defineEnvVars({
   MONGODB_URI: { schema: (wert) => wert ?? '' },
   MONGODB_DB: { schema: (wert) => wert || 'bergtag-rechner' },
+  MONGODB_USER: { schema: (wert) => wert ?? '' },
+  MONGODB_PASSWORD: { schema: (wert) => wert ?? '' },
 });

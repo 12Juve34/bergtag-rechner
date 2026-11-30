@@ -20,3 +20,7 @@ Ohne Login wird eine zufällige Browser-Kennung als HttpOnly-Cookie gespeichert.
 ## Bildnachweis
 
 Die Startseite verwendet eine im Projekt erstellte SVG-Bergillustration. Es wurde kein fremdes Foto übernommen. Das Foto im bestehenden Figma-Mockup muss davon unabhängig noch hinsichtlich Quelle und Lizenz geprüft oder ersetzt werden.
+
+## Zugangsdaten getrennt hinterlegen
+
+Alternativ zur vollständigen URI können Benutzer und Passwort separat als `MONGODB_USER` und `MONGODB_PASSWORD` gesetzt werden. Die URI enthält dann nur den Cluster und die Datenbank. Das Passwort wird unverändert an den Treiber übergeben; Sonderzeichen müssen so nicht von Hand URL-kodiert werden. Alle vier Variablen sind ausschliesslich auf dem Server verfügbar. In Netlify das Passwort als geheimen Wert speichern.
