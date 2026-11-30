@@ -6,8 +6,8 @@
 |---|---|
 | Projekttitel | Bergtag-Rechner |
 | Verfasser/in | Paolo Taiana, WIN-03-25HS-VZBISA |
-| GitHub-Repository | _[Link folgt]_ |
-| Aktuelle App | _[Netlify-Link folgt]_ |
+| GitHub-Repository | [12Juve34/bergtag-rechner](https://github.com/12Juve34/bergtag-rechner) |
+| Aktuelle App | [Bergtag-Rechner auf Netlify](https://bergtag-rechner.netlify.app) |
 | Getestete Version | _[Link; Commit/Tag folgt nach der Usability-Evaluation in Woche 14]_ |
 | Testzugänge | Nicht erforderlich (die App funktioniert ohne Login) |
 | Figma / Referenz-Mockup | [Klickbarer Prototyp in Figma](https://www.figma.com/proto/5dO7p9EdqDCotWwNMXm2er/Bergtag-Rechner?node-id=12-296&page-id=9%3A2&starting-point-node-id=12%3A296&scaling=scale-down) |
@@ -129,6 +129,8 @@ Oben von links: 1 Zug und Auto nebeneinander · 2 Schieberegler für die Anzahl 
 - **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup ist für das Handy gemacht (390 × 800 px) und hat elf Screens. Die wichtigste Aktion ist jeweils blau, Nebenaktionen sind zurückhaltender. Es gibt überall Zurück- und Abbrechen-Buttons, und vor dem Löschen wird nachgefragt. _[Screenshots mit kurzen Beschreibungen einfügen]_
 
 ### 3.4 Prototype
+
+**Stand 30.11.2026:** Ich setze gerade Übung 11 mit Unterstützung von Codex um. Das Repository und Netlify sind verbunden. Die neue Anwendung und die Online-Speicherung sind noch nicht als fertig geprüft. Den Ablauf und die Prüfkriterien halte ich im [Umsetzungsplan](docs/umsetzungsplan.md) fest.
 
 #### 3.4.1. Entwurf (Design)
 Beschreibt die Gestaltung und Interaktion.
