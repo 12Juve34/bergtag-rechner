@@ -39,3 +39,7 @@ Beim ersten Testlauf wurde ein HTML-Redirect erwartet, ohne das HTML-Antwortform
 - Erfolgreichen Netlify-Deploy und den ganzen Ablauf online nachweisen.
 - Eigene Prüfung durch Paolo und spätere Usability-Evaluation.
 - Preisansätze recherchieren und mit konkreten Quellen prüfen; die jetzigen Werte sind Modellwerte.
+
+## Erster Netlify-Deploy
+
+Der automatische Deploy von `0be3f91` wurde gestartet, scheiterte aber mit `env_invalid`: Auf Netlify waren MONGODB_URI und MONGODB_DB noch nicht gesetzt. Lokal waren diese Werte vorhanden, weshalb der lokale Build diesen Fall nicht abdeckte. Die Variablendefinition wurde mit einem leeren URI-Standard und dem Datenbanknamen als Standard ergänzt. Die App meldet eine fehlende Datenbank erst beim Abruf; der Build benötigt keine Verbindung. Der korrigierte Build wird zusätzlich ohne .env geprüft.

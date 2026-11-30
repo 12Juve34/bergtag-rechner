@@ -1,4 +1,8 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
 
-// Nur auf dem Server verfügbar, Werte stehen in .env bzw. Netlify.
-export const variables = defineEnvVars({ MONGODB_URI: {}, MONGODB_DB: {} });
+// Beim Build ist kein Datenbankzugriff nötig. Ohne URI meldet die App
+// später einen verständlichen Verbindungsfehler statt den Build abzubrechen.
+export const variables = defineEnvVars({
+  MONGODB_URI: { schema: (wert) => wert ?? '' },
+  MONGODB_DB: { schema: (wert) => wert || 'bergtag-rechner' },
+});
