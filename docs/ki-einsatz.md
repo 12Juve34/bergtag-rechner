@@ -2,16 +2,16 @@
 
 ## Bisher
 
-Laut bisheriger README habe ich Claude für Recherche, Formulierungen, Skizzenvorlagen und den README-Entwurf eingesetzt. Themenwahl, Handskizzen und Figma-Mockup sind dort als meine eigene Leistung beschrieben.
+Laut meiner bisherigen README habe ich Claude für Recherche, Formulierungen, Skizzenvorlagen und den README-Entwurf eingesetzt. Themenwahl, Handskizzen und Figma-Mockup sind dort als meine eigene Leistung beschrieben.
 
-## 30.11.2026: Übung 11 mit Codex
+## 30.11.2026: Übung 11
 
-Ich habe Codex beauftragt, den vorhandenen Bergtag-Rechner anhand der Übung 11 weiterzuentwickeln und die Arbeiten in der README zu dokumentieren. Der Agent hat die beiden PDFs, die bestehende README und die installierten Versionen gelesen. GitHub und das bereits verbundene Netlify-Projekt wurden geprüft.
+Ich habe Codex für die technische Umsetzung meines Bergtag-Rechners eingesetzt. Grundlage waren meine Projektidee, die bestehende README, der dort beschriebene Figma-Ablauf sowie Übung und Vorlesung 11. Ich habe den Umfang auf diese Übung begrenzt und verlangt, dass die README mitgeführt wird.
 
-Die technische Umsetzung dieser Sitzung wird wesentlich vom Agenten erstellt. Meine Produktidee, Skizzen und das vorhandene Mockup bilden die Grundlage. Das ersetzt weder meine Prüfung des Codes noch die spätere Evaluation mit Nutzenden.
+**Unterstützung:** Anwendungscode, MongoDB-Anbindung, Tests und technische Dokumentation wurden wesentlich mit Codex erstellt. Die genaue Modellkennung der Sitzung ist nicht verifiziert. Werkzeuge waren VS Code, Codex, npm, Git und Browserprüfung; geplant ist die Veröffentlichung über das bestehende Netlify-Projekt.
 
-**Werkzeuge:** Codex in der Desktop-App, Visual Studio Code, lokale Entwicklungswerkzeuge, Git/GitHub und Browserprüfung. Die genaue Modellkennung wird nicht geraten; sie ist gegebenenfalls aus der Sitzungsanzeige zu ergänzen.
+**Was funktioniert hat:** Das Mockup-Beispiel war konkret prüfbar: 130 Franken, mit Modell-Spartipp 118 Franken und ohne Mietausrüstung 83 Franken. Die ersten sechs Berechnungstests und der lokale Browserablauf bestanden. Speichern, Neuladen, Bearbeiten und Löschen wurden lokal mit MongoDB geprüft.
 
-**Bisherige Schwierigkeit:** Der erste Anlauf blieb zu lange bei der Bestandsaufnahme. Ich habe nachgefragt und einen Neustart verlangt. Beim neuen Anlauf werden konkrete Dateien erstellt und überprüfbare Ergebnisse festgehalten.
+**Was korrigiert werden musste:** Der erste Anlauf blieb zu lange bei der Bestandsaufnahme. Ich habe einen Neustart verlangt. Die erste Codeprüfung zeigte ausserdem falsche bzw. veraltete Imports für Umgebungsvariablen in SvelteKit 3. Nach Abgleich mit der installierten Version wurde die Konfiguration korrigiert. Anschliessend meldete die Codeprüfung keine Fehler oder Warnungen.
 
-**Prüfungen und Resultate:** Werden nach tatsächlicher Durchführung ergänzt. Eine erfolgreiche Planung ist noch kein bestandener Funktionstest.
+**Meine Prüfung und offene Punkte:** Ich muss den entstandenen Code selbst verstehen und die finale Dokumentation prüfen. Atlas und der vollständige Online-Durchlauf stehen noch aus. Es wurde keine Usability-Evaluation mit Personen durchgeführt und keine solche Beobachtung erfunden. Preise sind ausdrücklich Beispielwerte. Die Resultate stehen in `pruefprotokoll-uebung11.md`.

@@ -12,14 +12,14 @@ Stand: 30.11.2026. Grundlage: Übung 11, Vorlesung 11 und vorhandene README mit 
 
 ## Routen
 
-| Route | Aufgabe |
-| --- | --- |
-| / | Einstieg und Erklärung |
-| /berechnen | Reise, persönliche Angaben und ungespeichertes Ergebnis |
-| /bergtage | Eigene gespeicherte Pläne aus MongoDB |
-| /bergtage/[id] | Gespeichertes Ergebnis |
-| /bergtage/[id]/bearbeiten | Vorbelegte Angaben ändern und neu berechnen |
-| /bergtage/[id]/loeschen | Löschen ausdrücklich bestätigen |
+| Route                     | Aufgabe                                                 |
+| ------------------------- | ------------------------------------------------------- |
+| /                         | Einstieg und Erklärung                                  |
+| /berechnen                | Reise, persönliche Angaben und ungespeichertes Ergebnis |
+| /bergtage                 | Eigene gespeicherte Pläne aus MongoDB                   |
+| /bergtage/[id]            | Gespeichertes Ergebnis                                  |
+| /bergtage/[id]/bearbeiten | Vorbelegte Angaben ändern und neu berechnen             |
+| /bergtage/[id]/loeschen   | Löschen ausdrücklich bestätigen                         |
 
 ## Abnahme
 

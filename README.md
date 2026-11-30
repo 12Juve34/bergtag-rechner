@@ -2,16 +2,16 @@
 
 ## Projektübersicht & Zugänge
 
-| Angabe | Inhalt |
-|---|---|
-| Projekttitel | Bergtag-Rechner |
-| Verfasser/in | Paolo Taiana, WIN-03-25HS-VZBISA |
-| GitHub-Repository | [12Juve34/bergtag-rechner](https://github.com/12Juve34/bergtag-rechner) |
-| Aktuelle App | [Bergtag-Rechner auf Netlify](https://bergtag-rechner.netlify.app) |
-| Getestete Version | _[Link; Commit/Tag folgt nach der Usability-Evaluation in Woche 14]_ |
-| Testzugänge | Nicht erforderlich (die App funktioniert ohne Login) |
-| Figma / Referenz-Mockup | [Klickbarer Prototyp in Figma](https://www.figma.com/proto/5dO7p9EdqDCotWwNMXm2er/Bergtag-Rechner?node-id=12-296&page-id=9%3A2&starting-point-node-id=12%3A296&scaling=scale-down) |
-| Weitere Artefakte [Optional] | User Journey Map und Skizzen siehe [Kap. 3.2](#32-sketch) und [Kap. 3.3](#33-decide) |
+| Angabe                       | Inhalt                                                                                                                                                                             |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Projekttitel                 | Bergtag-Rechner                                                                                                                                                                    |
+| Verfasser/in                 | Paolo Taiana, WIN-03-25HS-VZBISA                                                                                                                                                   |
+| GitHub-Repository            | [12Juve34/bergtag-rechner](https://github.com/12Juve34/bergtag-rechner)                                                                                                            |
+| Aktuelle App                 | [Bergtag-Rechner auf Netlify](https://bergtag-rechner.netlify.app)                                                                                                                 |
+| Getestete Version            | _[Link; Commit/Tag folgt nach der Usability-Evaluation in Woche 14]_                                                                                                               |
+| Testzugänge                  | Nicht erforderlich (die App funktioniert ohne Login)                                                                                                                               |
+| Figma / Referenz-Mockup      | [Klickbarer Prototyp in Figma](https://www.figma.com/proto/5dO7p9EdqDCotWwNMXm2er/Bergtag-Rechner?node-id=12-296&page-id=9%3A2&starting-point-node-id=12%3A296&scaling=scale-down) |
+| Weitere Artefakte [Optional] | User Journey Map und Skizzen siehe [Kap. 3.2](#32-sketch) und [Kap. 3.3](#33-decide)                                                                                               |
 
 ## Inhaltsverzeichnis
 
@@ -20,17 +20,18 @@
 1. [Ausgangslage](#1-ausgangslage)
 2. [Lösungsidee](#2-lösungsidee)
 3. [Vorgehen & Artefakte](#3-vorgehen--artefakte)
-    1. [Understand & Define](#31-understand--define)
-    2. [Sketch](#32-sketch)
-    3. [Decide](#33-decide)
-    4. [Prototype](#34-prototype)
-    5. [Validate](#35-validate)
+   1. [Understand & Define](#31-understand--define)
+   2. [Sketch](#32-sketch)
+   3. [Decide](#33-decide)
+   4. [Prototype](#34-prototype)
+   5. [Validate](#35-validate)
 4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
 5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
 6. [KI-Deklaration](#6-ki-deklaration)
 7. [Anhang [Optional]](#7-anhang-optional)
 
 ## 1. Ausgangslage
+
 - **Problem:** Wenn ich mit Kollegen in die Berge gehe, zum Wandern oder zum Skifahren, weiss ich vorher nie genau, was mich der Tag am Schluss kostet. Anreise, Skipass oder Bergbahn, Mietausrüstung und Essen kommen schnell zusammen. Dazu kommt die Frage, ob Zug oder Auto günstiger ist. Das hängt davon ab, wie viele mitkommen und ob man ein Halbtax hat. Sparangebote wie die Friends-Tageskarte der SBB gibt es zwar, aber man kennt sie nur, wenn man zufällig davon hört. Die Infos sind auf viele Apps und Websites verteilt (SBB, Skigebiete, Google Maps, Splitwise), und keine rechnet den ganzen Tag pro Person aus.
 - **Ziele:**
   - Vor dem Ausflug wissen, was der Tag ungefähr pro Person kostet
@@ -41,7 +42,9 @@
 - **Weitere Stakeholder [Optional]:** Freunde, die mitkommen (der Preis pro Person hängt von der Gruppe ab).
 
 ## 2. Lösungsidee
+
 Der Bergtag-Rechner fragt mich ein paar persönliche Sachen und rechnet dann aus, was mein Bergtag realistisch kostet.
+
 - **Kernfunktionalität:**
   1. **Bergtag berechnen:** Ziel, Datum und Startort wählen → persönliche Angaben machen (Aktivität, Abo, unter 25, Ausrüstung eigene oder mieten, Essen, Auto, Anzahl Personen) → Ergebnis mit Preis pro Person, Aufteilung, Vergleich Zug vs. Auto und Spartipps
   2. **Bergtag speichern** und in «Meine Bergtage» wieder anschauen
@@ -52,14 +55,16 @@ Der Bergtag-Rechner fragt mich ein paar persönliche Sachen und rechnet dann aus
   - Viele kennen die Sparangebote (z. B. Friends-Tageskarte, Skipass online kaufen) nicht.
   - Eine kurze, persönliche Abfrage wird eher ausgefüllt als ein langes Formular.
 - **Abgrenzung [Optional]:**
-  - Keine Live-Preise von SBB oder Skigebieten. Die Preise sind Schätzwerte für den Winter 2026/27, die in der Datenbank hinterlegt sind.
+  - Keine Live-Preise von SBB oder Skigebieten. Der erste Prototyp verwendet frei gewählte Beispielwerte für den Winter 2026/27 in der Datenbank. Recherchierte, belegte Preisansätze sind noch zu ergänzen; siehe [Preismodell](docs/preismodell.md).
   - Keine Buchung von Billetten oder Skipässen.
   - Keine Gruppenfunktion (Freunde einladen, Abrechnung) im Mindestumfang. Das wäre eine mögliche Erweiterung.
 
 ## 3. Vorgehen & Artefakte
+
 Ich bin in den Phasen aus dem Unterricht vorgegangen. Hier sind die wichtigsten Ergebnisse pro Phase.
 
 ### 3.1 Understand & Define
+
 - **Zielgruppenverständnis:**
   - **Problemräume:** Zuerst habe ich gesammelt, was mich im Alltag nervt oder beschäftigt. Fast alles hatte mit Freizeit, Mobilität und Geld zu tun. Ich habe mich für Bergausflüge entschieden, weil ich selbst oft von Zürich aus in die Berge gehe.
   - **Recherche:** Ich habe angeschaut, wie man heute einen Bergtag plant (Gruppenchat, SBB-App, Website vom Skigebiet, Splitwise) und welche Lösungen es schon gibt (SBB Mobile, Snow'n'Rail, SchweizMobil, Komoot, Splitwise/Tricount, Wanderlog).
@@ -76,6 +81,7 @@ Ich bin in den Phasen aus dem Unterricht vorgegangen. Hier sind die wichtigsten 
   - Im Laufe des Projekts hat sich mein Fokus verschoben: Am Anfang ging es vor allem um die Gruppe und um Zug oder Auto. Beim Skizzieren habe ich gemerkt, dass der eigentliche Kern der persönliche Preis ist.
 
 ### 3.2 Sketch
+
 - **Variantenüberblick:** Ich habe mit Crazy 8s acht Varianten gezeichnet, wie die Webseite mich abfragen könnte, und danach die Anzeige vom Preis genauer skizziert.
 - **Skizzen:**
 
@@ -87,16 +93,16 @@ Oben von links: 1 Frage mit Bild, Text und «Weiter» · 2 Liste mit Auswahlpunk
 
 Feedback aus der Kleingruppe im Unterricht:
 
-| Nr. | Kommentar |
-|---|---|
-| 1 | Die Kombination aus Bild und Text ist hilfreich. Der «Weiter»-Button könnte grösser sein. |
-| 2 | Die Liste wirkt übersichtlich. Eine Überschrift würde die Orientierung erleichtern. |
-| 3 | Das grosse Textfeld bietet viel Platz. Eine kurze Erklärung zur Eingabe fehlt. |
-| 4 | Der Textbereich ist klar abgegrenzt. Die Symbole unten könnten beschriftet werden. |
-| 5 | Die Auswahlmöglichkeiten sind gut angeordnet. Die gewählte Option sollte deutlich markiert sein. |
-| 6 | Die Aufteilung wirkt übersichtlich. Die Funktion der Felder und Buttons könnte klarer sein. |
-| 7 | Die vier Kacheln sind übersichtlich angeordnet. Kurze Beschriftungen würden helfen. |
-| 8 | Der Schieberegler ist einfach aufgebaut. Der eingestellte Wert sollte sichtbar sein. |
+| Nr. | Kommentar                                                                                        |
+| --- | ------------------------------------------------------------------------------------------------ |
+| 1   | Die Kombination aus Bild und Text ist hilfreich. Der «Weiter»-Button könnte grösser sein.        |
+| 2   | Die Liste wirkt übersichtlich. Eine Überschrift würde die Orientierung erleichtern.              |
+| 3   | Das grosse Textfeld bietet viel Platz. Eine kurze Erklärung zur Eingabe fehlt.                   |
+| 4   | Der Textbereich ist klar abgegrenzt. Die Symbole unten könnten beschriftet werden.               |
+| 5   | Die Auswahlmöglichkeiten sind gut angeordnet. Die gewählte Option sollte deutlich markiert sein. |
+| 6   | Die Aufteilung wirkt übersichtlich. Die Funktion der Felder und Buttons könnte klarer sein.      |
+| 7   | Die vier Kacheln sind übersichtlich angeordnet. Kurze Beschriftungen würden helfen.              |
+| 8   | Der Schieberegler ist einfach aufgebaut. Der eingestellte Wert sollte sichtbar sein.             |
 
 **Ausgearbeitete Skizze – Ergebnis**
 
@@ -105,20 +111,21 @@ Feedback aus der Kleingruppe im Unterricht:
 Oben von links: 1 Zug und Auto nebeneinander · 2 Schieberegler für die Anzahl Personen · 3 Preis pro Person je nach Anzahl Personen · 4 Aufteilung als Balken. Unten von links: 5 Aufteilung als Kreis · 6 Preis mit Spartipps und «Speichern» · 7 zwei Skigebiete vergleichen · 8 Budget-Check.
 
 ### 3.3 Decide
+
 - **Gewählte Variante & Begründung:**
   - **Abfrage:** Ich habe Idee 1 als Grundlage genommen: wenig Text, klare Auswahl und ein «Weiter»-Button, damit es sich nicht wie ein langes Formular anfühlt. Das Feedback habe ich umgesetzt: Überschriften, beschriftete Auswahl, markierte Optionen und ein grösserer «Weiter»-Button. Im Mockup habe ich die Fragen dann in zwei Schritte aufgeteilt, zuerst die Reise und dann die persönlichen Angaben. So bleibt der Ablauf kurz, und eine Schrittanzeige hilft bei der Orientierung.
   - **Ergebnis:** Oben steht der geschätzte Preis pro Person. Darunter kommen die Aufteilung (Anreise, Skipass, Miete, Essen), der Vergleich Zug vs. Auto und die Spartipps. Das Liniendiagramm habe ich weggelassen, weil es zu wenig klar war.
   - **Entscheidkriterien:** passt aufs Handy, kurz und verständlich, man sieht, woher der Preis kommt, und es ist im Rahmen des Projekts umsetzbar.
 - **End-to-End-Ablauf:** Jonas will am Samstag mit Kollegen in den Flumserberg zum Skifahren und vorher wissen, was ihn das ungefähr kostet.
 
-  | | 1) Starten | 2) Fragen beantworten | 3) Preis anschauen | 4) Sparen | 5) Speichern |
-  |---|---|---|---|---|---|
-  | **Ziel** | Schnell anfangen | Nur das Nötige angeben | Sehen, was der Tag kostet | Günstiger machen | Plan behalten |
-  | **Aktionen** | «Bergtag berechnen» klicken, Ziel und Datum wählen | Aktivität, Abo, unter 25, Ausrüstung, Essen, Auto angeben | Preis, Aufteilung, Zug vs. Auto anschauen | Spartipp übernehmen, neuer Preis | Bergtag speichern, später ändern |
-  | **Touchpoints** | Startseite | Eingabe-Screens | Ergebnisseite | Ergebnisseite | Meine Bergtage |
-  | **Emotion** | «Geht schnell» | «Passt zu mir» | «Ok, das liegt drin» | «Nice, gespart» | Plan steht |
-  | **Risiko** | Muss sich zuerst anmelden | Zu viele Fragen | Preis wirkt ungenau | Tipps passen nicht | Angaben ändern sich |
-  | **Mitigation** | Ohne Login nutzbar | Wenige, kurze Schritte mit Schrittanzeige | «Geschätzt» dazuschreiben | Nur passende Tipps zeigen | Bergtag bearbeiten, Preis rechnet neu |
+  |                 | 1) Starten                                         | 2) Fragen beantworten                                     | 3) Preis anschauen                        | 4) Sparen                        | 5) Speichern                          |
+  | --------------- | -------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------- | -------------------------------- | ------------------------------------- |
+  | **Ziel**        | Schnell anfangen                                   | Nur das Nötige angeben                                    | Sehen, was der Tag kostet                 | Günstiger machen                 | Plan behalten                         |
+  | **Aktionen**    | «Bergtag berechnen» klicken, Ziel und Datum wählen | Aktivität, Abo, unter 25, Ausrüstung, Essen, Auto angeben | Preis, Aufteilung, Zug vs. Auto anschauen | Spartipp übernehmen, neuer Preis | Bergtag speichern, später ändern      |
+  | **Touchpoints** | Startseite                                         | Eingabe-Screens                                           | Ergebnisseite                             | Ergebnisseite                    | Meine Bergtage                        |
+  | **Emotion**     | «Geht schnell»                                     | «Passt zu mir»                                            | «Ok, das liegt drin»                      | «Nice, gespart»                  | Plan steht                            |
+  | **Risiko**      | Muss sich zuerst anmelden                          | Zu viele Fragen                                           | Preis wirkt ungenau                       | Tipps passen nicht               | Angaben ändern sich                   |
+  | **Mitigation**  | Ohne Login nutzbar                                 | Wenige, kurze Schritte mit Schrittanzeige                 | «Geschätzt» dazuschreiben                 | Nur passende Tipps zeigen        | Bergtag bearbeiten, Preis rechnet neu |
 
   Im Mockup lassen sich drei Abläufe durchklicken:
   1. **Bergtag berechnen:** Start → Reise → persönliche Angaben → Ergebnis (130.–) → Spartipp (118.–) → speichern
@@ -126,28 +133,29 @@ Oben von links: 1 Zug und Auto nebeneinander · 2 Schieberegler für die Anzahl 
   3. **Plan löschen:** Meine Bergtage → Plan löschen → Bestätigung → leere Liste
 
   _[Flowchart der drei Abläufe einfügen]_
+
 - **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Das Mockup ist für das Handy gemacht (390 × 800 px) und hat elf Screens. Die wichtigste Aktion ist jeweils blau, Nebenaktionen sind zurückhaltender. Es gibt überall Zurück- und Abbrechen-Buttons, und vor dem Löschen wird nachgefragt. _[Screenshots mit kurzen Beschreibungen einfügen]_
 
 ### 3.4 Prototype
 
-**Stand 30.11.2026:** Ich setze gerade Übung 11 mit Unterstützung von Codex um. Das Repository und Netlify sind verbunden. Die neue Anwendung und die Online-Speicherung sind noch nicht als fertig geprüft. Den Ablauf und die Prüfkriterien halte ich im [Umsetzungsplan](docs/umsetzungsplan.md) fest.
+**Stand Übung 11, 30.11.2026:** Der Hauptworkflow ist lokal umgesetzt und mit MongoDB geprüft. Für die Online-Speicherung fehlt noch die Einrichtung von MongoDB Atlas. Die Verbindung zwischen GitHub und Netlify besteht bereits. Die Usability-Evaluation folgt separat in Woche 14.
 
 #### 3.4.1. Entwurf (Design)
-Beschreibt die Gestaltung und Interaktion.
-> **Hinweis:** Hier wird der **Prototyp** beschrieben, nicht das **Mockup**.
-- **Informationsarchitektur:** _[folgt]_
-- **User Interface Design:** _[folgt]_
-- **Designentscheidungen:** _[folgt]_
+
+- **Informationsarchitektur:** Die Startseite führt zur Berechnung. Auf `/berechnen` erfasse ich zuerst meine Reise, danach die persönlichen Angaben. Das Ergebnis zeigt die geschätzten Kosten und lässt sich speichern. Unter `/bergtage` finde ich meine gespeicherten Pläne. Jeder Plan hat eine Detailansicht und eigene Seiten zum Bearbeiten und Löschen. Den genauen Ablauf halte ich im [Umsetzungsplan](docs/umsetzungsplan.md) fest.
+- **User Interface Design:** Ich habe die zwei Eingabeschritte, die Schrittanzeige und die blaue Hauptaktion aus meinem Mockup übernommen. Gewählte Antworten sind deutlich markiert. Auf der Ergebnisseite steht zuerst der geschätzte Preis pro Person, darunter die Aufteilung, der Vergleich Zug/Auto und ein passender Spartipp. Die Oberfläche passt sich an Handy und Desktop an. Statt eines fremden Fotos verwendet die Startseite eine eigens für das Projekt erstellte Bergillustration.
+- **Designentscheidungen:** Ich zeige die Kosten erst nach den beiden Eingabeschritten, damit die Abfrage übersichtlich bleibt. «Zurück» behält die bisherigen Angaben. Vor dem Löschen muss ich den Plan ausdrücklich bestätigen; Abbrechen erhält ihn. Fehler, erfolgreiche Speicherung und eine leere Liste haben eigene verständliche Hinweise. Alle Felder haben Beschriftungen, Auswahlmöglichkeiten sind mit der Tastatur bedienbar.
 
 #### 3.4.2. Umsetzung (Technik)
-Fasst die technische Realisierung zusammen.
-- **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe). _[Verwendete Bibliotheken ergänzen]_
-- **Tooling:** _[folgt]_
-- **Vorgehen bei der Implementierung:** _[folgt]_
-- **Struktur & Komponenten:** _[folgt]_
-- **Daten & Schnittstellen:** _[folgt]_
-- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Besondere Entscheidungen:** _[folgt]_
+
+- **Technologie-Stack:** SvelteKit 3, Svelte 5 mit Runes, JavaScript und CSS. Für MongoDB verwende ich den offiziellen Node-Treiber. Für die Veröffentlichung ist `@sveltejs/adapter-netlify` eingerichtet. Damit enthält der Build auch die Serverfunktionen für Datenbankzugriffe und Formulare.
+- **Tooling:** Visual Studio Code, npm, Git/GitHub und Netlify. `npm test` prüft die Preisberechnung und Eingaben, `npm run check` die Svelte-Dateien und `npm run build` den Produktionsbuild. Eine kurze [Startanleitung](docs/lokal-starten.md) erklärt die Datenbankkonfiguration.
+- **Vorgehen bei der Implementierung:** Zuerst habe ich die Routen und den Hauptworkflow festgelegt. Danach folgten Preisberechnung, wiederverwendbare Komponenten und die MongoDB-Speicherung. Anschliessend habe ich Eingabeprüfung, Meldungen und die Oberfläche ergänzt. Der Stand wird in nachvollziehbaren Git-Versionen gesichert. Die technische Umsetzung ist mit KI-Unterstützung entstanden; Einzelheiten stehen in Kapitel 6 und im [KI-Protokoll](docs/ki-einsatz.md).
+- **Struktur & Komponenten:** Die Seiten liegen in `src/routes`. `BergtagFormular` enthält die zwei Eingabeschritte. `Auswahl` und `Schrittanzeige` werden darin wiederverwendet. `Ergebnis`, `Preisaufteilung` und `VergleichZugAuto` stellen die Rechnung dar; `BergtagKarte` zeigt einen gespeicherten Plan in der Übersicht. Die Berechnung steht unabhängig von der Oberfläche in `src/lib/preis.js`, Datenbankzugriffe ausschliesslich in `src/lib/server`.
+- **Daten & Schnittstellen:** Die MongoDB-Collection `skigebiete` enthält sechs Ziele mit ausdrücklich als Beispielwerte bezeichneten Kostenansätzen. `bergtage` speichert die Eingaben, den berechneten Preis und Zeitpunkte. Erstellen und Ändern laufen über SvelteKit Form Actions. Preise werden auf dem Server neu berechnet und nicht aus dem Browser übernommen. Eine zufällige Browser-Kennung grenzt meine Pläne von anderen Browsern ab. Ohne Login gibt es keine geräteübergreifende Synchronisierung; beim Löschen der Cookies geht der Zugriff verloren.
+- **Deployment:** [Aktuelle App auf Netlify](https://bergtag-rechner.netlify.app). Netlify ist mit dem GitHub-Repository verbunden. **Noch offen:** MongoDB Atlas einrichten, den Zugang als geheime Netlify-Variable hinterlegen und den gesamten Workflow online prüfen. Ein erfolgreicher lokaler Test ist noch kein Nachweis für die Online-Speicherung.
+- **Besondere Entscheidungen:** Die Modellpreise stehen mit allen Grenzen in [docs/preismodell.md](docs/preismodell.md). Sie sind keine aktuellen Tarife. Das Datum beeinflusst die Preise noch nicht. Der Online-Spartipp ist ein Rechenbeispiel mit 20 % Skipass-Rabatt, kein geprüftes Angebot. Ein gelöschter Plan wird in der Datenbank als gelöscht markiert und aus den Ansichten ausgeschlossen. Bei einem Datenbankfehler wird nichts als erfolgreich gespeichert ausgegeben.
+- **Technische Prüfung:** Sechs automatisierte Tests bestanden. `npm run check` meldete nach Korrekturen keine Fehler und keine Warnungen. Der Produktionsbuild wurde erstellt. Im lokalen Browser habe ich den vorbereiteten Ablauf mit 130 → 118 → 83 Franken, Speichern, Neuladen, Bearbeiten, Übersicht, abgebrochenem und bestätigtem Löschen geprüft. Das ist eine Funktionsprüfung, keine Evaluation mit Nutzenden. Ein zusätzlicher automatisierter Server-Test prüft den vollständigen Datenbankablauf und die Abgrenzung zu einem anderen Browser. Details stehen im [Prüfprotokoll](docs/pruefprotokoll-uebung11.md).
 
 ### 3.5 Validate
 
@@ -164,11 +172,13 @@ Fasst die technische Realisierung zusammen.
 - **Abgeleitete Verbesserungen:** _[folgt]_
 
 ## 4. Erweiterungen [Optional]
+
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
 
 ### 4.1 Software-Erweiterungen
 
 #### 4.1.1 [Titel der Erweiterung]
+
 - **Beschreibung & Nutzen:** _[folgt]_
 - **Abgrenzung zum Mindestumfang:** _[folgt]_
 - **Umsetzung:** _[folgt]_
@@ -178,6 +188,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 ### 4.2 Weitere Erweiterungen
 
 #### 4.2.1 [Titel der Erweiterung]
+
 - **Beschreibung & Nutzen:** _[folgt]_
 - **Abgrenzung zum Mindestumfang:** _[folgt]_
 - **Umsetzung:** _[folgt]_
@@ -185,28 +196,34 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Bezug zur Evaluation:** _[folgt]_
 
 ## 5. Projektorganisation [Optional]
-- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). _[folgt]_
-- **Issue-Management:** _[folgt]_
-- **Commit-Praxis:** _[folgt]_
+
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Seiten liegen unter `src/routes`, Komponenten unter `src/lib/components` und die technischen Nachweise unter `docs`. Zugangsdaten bleiben ausserhalb des Repositories.
+- **Issue-Management:** Für Übung 11 halte ich Arbeitspakete und Abnahmekriterien im [Umsetzungsplan](docs/umsetzungsplan.md) fest. Ein zusätzliches GitHub-Project-Board ist bisher nicht eingerichtet.
+- **Commit-Praxis:** Ich sichere zusammenhängende, geprüfte Schritte mit kurzen deutschen Beschreibungen. Planung und Anwendung sind in getrennten Versionen nachvollziehbar. Ein Push auf `main` aktualisiert das mit GitHub verbundene Netlify-Projekt.
 
 ## 6. KI-Deklaration
+
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
 ### 6.1 KI-Tools
-- **Eingesetzte Tools**: Claude (Anthropic) _[weitere ergänzen, z. B. ChatGPT, GitHub Copilot]_
-- **Zweck & Umfang**: Bis jetzt habe ich Claude für die Recherche zu Preisen und bestehenden Lösungen, für das Strukturieren und Formulieren der Übungsdokumente, für Vorlagen zum Abzeichnen meiner Skizzen und für einen Entwurf dieser README eingesetzt. _[ergänzen: Einsatz bei der Implementierung]_
-- **Eigene Leistung (Abgrenzung):** Themenwahl, Interessen und Erfahrungen, die Entscheide nach dem Feedback, alle Handskizzen und das Figma-Mockup (ohne Figma Make oder andere KI-Funktionen von Figma) stammen von mir. Die KI-Texte habe ich geprüft und angepasst. _[ergänzen]_
+
+- **Eingesetzte Tools**: Claude (Anthropic) für die bisherigen Vorarbeiten; Codex für die Umsetzung und Prüfung in Übung 11. Die genaue Modellkennung dieser Codex-Sitzung ist nicht verifiziert und wird deshalb nicht geraten.
+- **Zweck & Umfang**: Bis jetzt habe ich Claude für die Recherche zu Preisen und bestehenden Lösungen, für das Strukturieren und Formulieren der Übungsdokumente, für Vorlagen zum Abzeichnen meiner Skizzen und für einen Entwurf dieser README eingesetzt. In Übung 11 habe ich Codex eingesetzt, um die Anwendung auf Grundlage meiner Idee, README und des beschriebenen Mockups umzusetzen und technisch zu prüfen.
+- **Eigene Leistung (Abgrenzung):** Themenwahl, Interessen und Erfahrungen, die Entscheide nach dem Feedback, alle Handskizzen und das Figma-Mockup (ohne Figma Make oder andere KI-Funktionen von Figma) stammen von mir. Die technische Umsetzung in Übung 11 ist wesentlich mit Codex entstanden. Mein eigener Beitrag sind die Produktidee, die bisherigen Entwürfe und die Vorgaben zur Umsetzung. Vor der Endabgabe muss ich den Code selbst nachvollziehen und die Dokumentation prüfen.
 
 ### 6.2 Vorgehen mit KI
-- **Arbeitsablauf & Aufgabenverteilung:** _[folgt]_
-- **Prompt-Vorgehen & Kontext:** _[folgt]_
-- **Konfiguration & Werkzeuge:** _[folgt]_
-- **Prüfung & Überarbeitung:** _[folgt]_
+
+- **Arbeitsablauf & Aufgabenverteilung:** Ich habe vorgegeben, dass nur Übung 11 umgesetzt und die README laufend gepflegt wird. Codex hat Code, Berechnungstests und die technische Dokumentation erstellt. Noch ausstehende persönliche Prüfungen oder Atlas-Schritte sind offen gekennzeichnet.
+- **Prompt-Vorgehen & Kontext:** Als Grundlage habe ich den Projektauftrag, die Übung und die Vorlesung 11 sowie meine vorhandene Projektplanung bereitgestellt. Nach einem zu langen ersten Anlauf habe ich einen Neustart verlangt und den Umfang nochmals auf Übung 11 begrenzt.
+- **Konfiguration & Werkzeuge:** In [AGENTS.md](AGENTS.md) stehen Stack, Ablage, Geheimnisschutz und Prüfregeln. [docs/ki-einsatz.md](docs/ki-einsatz.md) hält den tatsächlichen Einsatz fest. Zusätzliche Agenten oder selbst entwickelte Skills waren für diese Übung nicht nötig.
+- **Prüfung & Überarbeitung:** Berechnungstests prüfen das Mockup-Beispiel, Abos, Autoaufteilung, Wandern und ungültige Eingaben. Die erste Codeprüfung zeigte Anpassungsbedarf bei SvelteKit 3, vor allem bei Umgebungsvariablen. Nach der Korrektur waren Codeprüfung und Build erfolgreich. Zusätzlich wurde der Ablauf lokal im Browser ausgeführt. Eine spätere Evaluation mit Nutzenden wird dadurch nicht ersetzt.
 
 ### 6.3 Reflexion
-_[folgt]_
+
+Der Ablauf aus meinem Mockup war eine hilfreiche Grundlage: Die Beispielrechnung lässt sich als konkreter Test prüfen. Weniger gut lief der erste Anlauf, bei dem zu lange geprüft und angekündigt wurde, bevor Änderungen im Projekt sichtbar waren. Darauf habe ich mit einem Neustart und einem klar eingegrenzten Auftrag reagiert. Eine weitere Grenze sind die Preise: Die ersten Ansätze sind nur Modellwerte und dürfen nicht als aktuelle Tarife dargestellt werden. Meine eigene abschliessende Einschätzung und die Erfahrungen nach der Online-Prüfung ergänze ich später.
 
 ## 7. Anhang [Optional]
+
 - **Quellen:**
   - SRF: Freizeitverkehr am Limit. https://www.srf.ch/news/wirtschaft/freizeitverkehr-am-limit-vom-auto-in-den-oev-wie-lassen-sich-schweizer-strassen-entlasten
   - TCS: Kilometerkosten 2026. https://www.tcs.ch/de/der-tcs/presse/medienmitteilungen-2026/kilometerkosten-2026.php

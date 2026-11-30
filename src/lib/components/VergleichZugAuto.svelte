@@ -1,0 +1,38 @@
+<script>
+  import { geld } from '#lib/preis.js';
+  let { preis, werte } = $props();
+</script>
+
+<section class="karte">
+  <h2>Zug oder Auto?</h2>
+  <p class="leise">Gesamter Tag pro Person</p>
+  <div class="vergleich">
+    <div
+      class:empfohlen={preis.autoTotal === null ||
+        preis.zugTotal <= preis.autoTotal}
+    >
+      <span>Mit dem Zug</span><strong>{geld(preis.zugTotal)}</strong><small>
+        {werte.abo === 'ga'
+          ? 'Anreise mit bestehendem GA: CHF 0'
+          : 'Dein Abo ist berücksichtigt'}
+      </small>
+    </div>
+    <div
+      class:empfohlen={preis.autoTotal !== null &&
+        preis.autoTotal < preis.zugTotal}
+    >
+      <span>Mit dem Auto</span><strong>
+        {preis.autoTotal === null ? 'Kein Auto' : geld(preis.autoTotal)}
+      </strong><small>
+        {preis.autoTotal === null
+          ? 'Du hast kein Auto angegeben'
+          : `Autokosten durch ${werte.personen} geteilt`}
+      </small>
+    </div>
+  </div>
+  <p class="klein">
+    Auto: CHF 0.74/km als Modell für Gesamtkosten, plus Parkplatz. Die Kosten
+    werden auf alle Mitfahrenden verteilt. Der Zugpreis gilt für dich mit deinem
+    Abo.
+  </p>
+</section>
