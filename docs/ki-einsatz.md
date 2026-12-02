@@ -29,3 +29,7 @@ Nach dem ersten Stand von Codex habe ich den Code in VS Code durchgearbeitet und
 - **Schwierig:** Bei den Umgebungsvariablen musste die erste Lösung an die installierte SvelteKit-Version angepasst werden. Bei Netlify kamen fehlende Einstellungen und Fehlalarme der Geheimnisprüfung hinzu. Die konkreten Fehlermeldungen halfen bei der Korrektur.
 - **Geprüft:** Berechnen, Speichern, Neuladen, Bearbeiten und bestätigtes Löschen funktionieren lokal und online. Automatisierte Tests prüfen zusätzlich ungültige Eingaben und verhindern den Zugriff eines anderen Browsers auf fremde Pläne. Einzelheiten stehen im [Prüfprotokoll](pruefprotokoll-uebung11.md).
 - **Noch offen:** Aktuelle Preisansätze belegen, mit Nutzenden evaluieren und den verwendeten Code selbst weiter nachvollziehen. Technische Tests ersetzen diese Arbeiten nicht.
+
+## 02.12.2026: User Stories und Issues
+
+Mein Dozent hat gesagt, dass User Stories immer nach demselben Schema erstellt werden sollen. Claude hat mir dafür ein Schema vorgeschlagen, die Issue-Vorlage und `docs/user-stories.md` angelegt und die Stories US-1 bis US-5 aus meinen Personas und Kernfunktionen formuliert. Die Akzeptanzkriterien wurden mit dem bestehenden Code abgeglichen. Das Label und die Issues auf GitHub habe ich selbst angelegt.
