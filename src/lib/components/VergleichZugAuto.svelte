@@ -5,11 +5,15 @@
 
 <section class="karte">
   <h2>Zug oder Auto?</h2>
-  <p class="leise">Gesamter Tag pro Person</p>
+  <p class="leise">
+    {preis.vollstaendig === false
+      ? 'Bekannte Kosten pro Person'
+      : 'Gesamter Tag pro Person'}
+  </p>
   <div class="vergleich">
     <div
-      class:empfohlen={preis.autoTotal === null ||
-        preis.zugTotal <= preis.autoTotal}
+      class:empfohlen={preis.vollstaendig !== false &&
+        (preis.autoTotal === null || preis.zugTotal <= preis.autoTotal)}
     >
       <span>Mit dem Zug</span><strong>{geld(preis.zugTotal)}</strong><small>
         {werte.abo === 'ga'
@@ -18,13 +22,18 @@
       </small>
     </div>
     <div
-      class:empfohlen={preis.autoTotal !== null &&
+      class:empfohlen={preis.vollstaendig !== false &&
+        preis.autoTotal !== null &&
         preis.autoTotal < preis.zugTotal}
     >
       <span>Mit dem Auto</span><strong>
-        {preis.autoTotal === null ? 'Kein Auto' : geld(preis.autoTotal)}
+        {werte.auto !== 'ja'
+          ? 'Kein Auto'
+          : preis.autoTotal === null
+            ? 'Parkpreis fehlt'
+            : geld(preis.autoTotal)}
       </strong><small>
-        {preis.autoTotal === null
+        {werte.auto !== 'ja'
           ? 'Du hast kein Auto angegeben'
           : `Autokosten durch ${werte.personen} geteilt`}
       </small>
@@ -32,8 +41,8 @@
   </div>
   <p class="klein">
     Auto: CHF 0.74/km nach dem TCS-Richtwert 2026 für Gesamtkosten, plus
-    angenommenem Parkplatzpreis. Die Kosten werden auf alle Mitfahrenden
-    verteilt. Der Zugpreis gilt für dich mit deinem Abo.
+    Parkplatz. Die Kosten werden auf alle Mitfahrenden verteilt. Der Zugpreis
+    gilt für dich mit deinem Abo.
     <a
       href="https://www.tcs.ch/assets/docs/presse/2026/250106-medienmitteilung-kilometerkosten.pdf"
       target="_blank"

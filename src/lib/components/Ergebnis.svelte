@@ -32,13 +32,15 @@
   <p>{datumText(werte.datum)} · ab {werte.start}</p>
   <div class="grosspreis">{geld(preis.total)}</div>
   <p>
-    geschätzt pro Person · {werte.verkehr === 'zug'
+    {preis.vollstaendig === false ? 'Teilbetrag' : 'geschätzt'} pro Person · {werte.verkehr ===
+    'zug'
       ? 'Anreise mit dem Zug'
       : 'Anreise mit dem Auto'}
   </p>
   <p class="klein">
-    Modellrechnung mit Beispielpreisen. Bitte prüfe die Tarife vor deinem
-    Ausflug.
+    {preis.vollstaendig === false
+      ? `Unvollständig. Es fehlen Preise für ${preis.offen.join(', ')}.`
+      : 'Geschätzte Kosten. Bitte prüfe die Tarife vor deinem Ausflug.'}
   </p>
   <span class="plakette">
     {gespeichert ? 'Gespeicherter Plan' : 'Noch nicht gespeichert'}
@@ -53,21 +55,20 @@
 {#if !gespeichert}
   <section class="karte spartipp">
     <p class="uebertitel">Eine Idee zum Sparen</p>
-    {#if werte.aktivitaet === 'ski' && werte.online !== 'ja'}
-      <h2>Skipass vorher online prüfen</h2>
+    {#if werte.aktivitaet === 'ski' && preis.tarifInfo?.skiUrl}
+      <h2>Skipass online prüfen</h2>
       <p>
-        Im Rechenbeispiel sparst du mit einem Online-Ticket 20 %: {geld(
-          preis.ticketErsparnis,
-        )}. Das ist eine Modellannahme, kein verfügbares Angebot.
+        Die Anbieter können je nach Datum und Buchungszeitpunkt unterschiedliche
+        Preise anbieten.
       </p>
-      <form method="POST" action="?/berechnen" use:enhance={senden}>
-        <VersteckteAngaben werte={{ ...werte, online: 'ja' }} /><button
-          class="sekundaer"
-          disabled={beschaeftigt}
-        >
-          Spartipp übernehmen
-        </button>
-      </form>
+      <a
+        class="sekundaer"
+        href={preis.tarifInfo.skiUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Zum Ticketanbieter
+      </a>
     {:else if werte.essen === 'restaurant'}
       <h2>Picknick statt Restaurant</h2>
       <p>
@@ -123,13 +124,54 @@
   </div>
 {/if}
 <details class="modell">
-  <summary>Wie genau ist diese Schätzung?</summary>
+  <summary>Tarife und Annahmen</summary>
+  {#if preis.tarifInfo}
+    <p>
+      {werte.aktivitaet === 'wandern'
+        ? preis.tarifInfo.bahnText
+        : 'Skitageskarte'}. Parkplatz: {preis.tarifInfo.parkText}.
+      {preis.tarifInfo.mieteText}.
+    </p>
+    <ul>
+      <li>
+        <a href={preis.tarifInfo.skiUrl} target="_blank" rel="noreferrer">
+          Skipass
+        </a>
+      </li>
+      <li>
+        <a href={preis.tarifInfo.bahnUrl} target="_blank" rel="noreferrer">
+          Bergbahn
+        </a>
+      </li>
+      <li>
+        <a href={preis.tarifInfo.mieteUrl} target="_blank" rel="noreferrer">
+          Miete
+        </a>
+        {#if preis.tarifInfo.schuheUrl}
+          · <a
+            href={preis.tarifInfo.schuheUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Schuhe
+          </a>{/if}
+      </li>
+      <li>
+        <a href={preis.tarifInfo.parkUrl} target="_blank" rel="noreferrer">
+          Parkplatz
+        </a>
+      </li>
+    </ul>
+    {#if preis.manuellePreise?.length}
+      <p>Manuell eingetragen: {preis.manuellePreise.join(', ')}.</p>
+    {/if}
+  {/if}
   <p>
-    Die Preise sind frei gewählte Beispieldaten für den Prototyp, keine
-    aktuellen Tarife. Basis: Winter 2026/27. Datum und Verfügbarkeit werden
-    nicht mit Anbietern abgeglichen. Für Winterthur und St. Gallen wird die
-    Anreise vereinfacht mit Faktor 1.1 bzw. 0.9 gegenüber Zürich gerechnet.
-    Wandern enthält eine Bergbahnfahrt, aber keine Mietausrüstung. Wetter und
-    sichere Routen werden nicht geprüft.
+    {#if preis.tarifInfo}Tarifstand Winter 2026/27, geprüft am 21.12.2026.
+      Dynamische Preise können abweichen.
+    {/if}
+    Zug, Restaurant und Strecken sind Modellwerte. Für Winterthur und St. Gallen gelten
+    vereinfachte Streckenfaktoren gegenüber Zürich. Wetter und Betrieb werden nicht
+    geprüft.
   </p>
 </details>
