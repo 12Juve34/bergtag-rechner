@@ -45,4 +45,4 @@ Bei LAAX, Engelberg–TITLIS und Stoos hängt der Skipass vom Datum und vom Kauf
 
 ## Prüfung
 
-Die Tarife wurden am 21.12.2026 mit einem KI-Agenten auf den Anbieterseiten recherchiert (siehe [KI-Protokoll](ki-einsatz.md)). Als Stichprobe stimmen die Hoch-Ybrig-Werte (Erwachsene 62, Senioren 56, Kinder 35) mit [bergfex](https://www.bergfex.com/ybrig/preise/) überein. Preise können sich während der Saison ändern. Vor einem echten Ausflug sollte man sie beim Anbieter prüfen.
+Die Tarife stammen von den Seiten der Anbieter, Stand 21.12.2026 (zusammengetragen mit KI-Unterstützung, siehe README Kap. 6). Als Stichprobe stimmen die Hoch-Ybrig-Werte (Erwachsene 62, Senioren 56, Kinder 35) mit [bergfex](https://www.bergfex.com/ybrig/preise/) überein. Preise können sich während der Saison ändern. Vor einem echten Ausflug sollte man sie beim Anbieter prüfen.
