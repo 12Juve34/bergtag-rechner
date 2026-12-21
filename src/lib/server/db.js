@@ -40,16 +40,12 @@ export async function ladeGebiete() {
   if (!katalogBereit) {
     katalogBereit = (async () => {
       // Feste IDs verhindern doppelte Gebiete auch bei parallelen Serverstarts.
-      for (const gebiet of beispielGebiete) {
-        const { tarife, ...grunddaten } = gebiet;
+      // Der Katalog im Code ist die einzige Quelle: Name, Strecke, Modellwerte
+      // und Tarife werden bei jedem Start nachgeführt.
+      for (const gebiet of beispielGebiete)
         await db
           .collection('skigebiete')
-          .updateOne(
-            { _id: gebiet.id },
-            { $setOnInsert: grunddaten, $set: { tarife } },
-            { upsert: true },
-          );
-      }
+          .updateOne({ _id: gebiet.id }, { $set: gebiet }, { upsert: true });
       await db
         .collection('bergtage')
         .createIndex({ besitzer: 1, geloescht: 1, erstellt: -1 });
