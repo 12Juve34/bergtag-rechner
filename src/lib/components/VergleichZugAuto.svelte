@@ -18,7 +18,9 @@
       <span>Mit dem Zug</span><strong>{geld(preis.zugTotal)}</strong><small>
         {werte.abo === 'ga'
           ? 'Anreise mit bestehendem GA: CHF 0'
-          : 'Dein Abo ist berücksichtigt'}
+          : werte.abo === 'halbtax'
+            ? 'Mit Halbtax: halber Zugpreis'
+            : 'Ohne Abo, voller Zugpreis'}
       </small>
     </div>
     <div
