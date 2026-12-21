@@ -1,89 +1,115 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { standard, pruefeEingaben, berechnePreis } from './preis.js';
+import {
+  standard,
+  pruefeEingaben,
+  berechnePreis,
+  tarifgruppe,
+  tarifVorschau,
+} from './preis.js';
 import { beispielGebiete } from './server/katalog.js';
-const g = beispielGebiete[0];
-const basis = { ...standard, datum: '2026-12-12' };
+
+const basis = { ...standard, datum: '2026-12-12', alter: '18' };
+const flumserberg = beispielGebiete[0];
 function validiere(werte) {
-  const f = new FormData();
-  for (const [k, v] of Object.entries(werte)) f.set(k, String(v));
-  return pruefeEingaben(f, beispielGebiete);
+  return pruefeEingaben(new Map(Object.entries(werte)), beispielGebiete);
 }
-test('Mockup: 130, Online-Tipp 118, eigene Ausrüstung 83', () => {
-  assert.equal(berechnePreis(basis, g).total, 130);
-  assert.equal(berechnePreis({ ...basis, online: 'ja' }, g).total, 118);
+test('Altersgrenzen und Nachweise gelten je Anbieter', () => {
+  assert.equal(tarifgruppe('flumserberg', 19), 'jugend');
+  assert.equal(tarifgruppe('flumserberg', 20), 'erwachsen');
+  assert.equal(tarifgruppe('flumserberg', 24), 'erwachsen');
+  assert.equal(tarifgruppe('hoch-ybrig', 24, 'ja'), 'lernend');
+  assert.equal(tarifgruppe('hoch-ybrig', 24, 'nein'), 'erwachsen');
+  assert.equal(tarifgruppe('hoch-ybrig', 25, 'ja'), 'erwachsen');
+  assert.equal(tarifgruppe('hoch-ybrig', 60), 'senior');
+  assert.equal(tarifgruppe('laax', 18), 'erwachsen');
+  assert.equal(tarifgruppe('arosa', 26), 'jungErwachsen');
+  assert.equal(tarifgruppe('arosa', 27), 'erwachsen');
+});
+test('Flumserberg berücksichtigt Alter, Wochenende und Feiertage', () => {
+  const preis = (datum, alter) =>
+    tarifVorschau({ ...basis, datum, alter }, flumserberg).ticket;
+  assert.equal(preis('2026-12-11', '19'), 57.5);
+  assert.equal(preis('2026-12-12', '19'), 61);
+  assert.equal(preis('2026-12-11', '20'), 72);
+  assert.equal(preis('2026-12-25', '20'), 76);
+  assert.equal(preis('2027-03-29', '20'), 76);
+  assert.equal(preis('2028-01-01', '20'), null);
+});
+test('Hoch-Ybrig verlangt einen Nachweis für Lernendentarif', () => {
+  const g = beispielGebiete[1];
   assert.equal(
-    berechnePreis({ ...basis, online: 'ja', ausruestung: 'eigene' }, g).total,
-    83,
+    berechnePreis({ ...basis, alter: '24', lernend: 'ja' }, g).ticket,
+    56,
   );
+  assert.equal(
+    berechnePreis({ ...basis, alter: '24', lernend: 'nein' }, g).ticket,
+    62,
+  );
+  assert.equal(berechnePreis({ ...basis, alter: '60' }, g).ticket, 56);
 });
-test('Halbtax und GA betreffen die Anreise, nicht Skipass oder Essen', () => {
-  const h = berechnePreis({ ...basis, abo: 'halbtax' }, g),
-    ga = berechnePreis({ ...basis, abo: 'ga' }, g);
-  assert.equal(h.zug, 12.5);
-  assert.equal(h.total, 117.5);
-  assert.equal(ga.zug, 0);
-  assert.equal(ga.total, 105);
-  assert.equal(ga.ticket, 60);
-});
-test('Auto: Hin- und Rückfahrt plus Parkplatz auf Personen aufgeteilt', () => {
+test('Bergbahn berücksichtigt Abos nur bei belegten Ermässigungen', () => {
   const p = berechnePreis(
-    { ...basis, auto: 'ja', verkehr: 'auto', personen: '4' },
-    g,
+    { ...basis, aktivitaet: 'wandern', abo: 'halbtax' },
+    flumserberg,
   );
-  assert.equal(p.auto, 39.5);
-  assert.equal(p.total, 144.5);
-  assert.equal(
-    berechnePreis({ ...basis, auto: 'ja', verkehr: 'auto', personen: '1' }, g)
-      .auto,
-    158,
-  );
-  assert.equal(berechnePreis(basis, g).auto, null);
-});
-test('Wandern enthält Bergbahn und keine Skimiete oder Skirabatte', () => {
-  const p = berechnePreis({ ...basis, aktivitaet: 'wandern', online: 'ja' }, g);
-  assert.equal(p.ticket, 32);
+  assert.equal(p.ticket, 15.5);
   assert.equal(p.miete, 0);
-  assert.equal(p.total, 67);
+  assert.equal(p.zug, 12.5);
+  assert.equal(
+    berechnePreis(
+      { ...basis, aktivitaet: 'wandern', abo: 'ga' },
+      beispielGebiete[3],
+    ).ticket,
+    51,
+  );
 });
-test('Eingaben werden strikt validiert, auch ausserhalb des Browsers', () => {
+test('Dynamische Preise bleiben offen oder werden als manuell markiert', () => {
+  const laax = beispielGebiete[2];
+  const offen = berechnePreis(basis, laax);
+  assert.equal(offen.ticket, null);
+  assert.equal(offen.vollstaendig, false);
+  const erfasst = berechnePreis({ ...basis, ticketPreis: '84,50' }, laax);
+  assert.equal(erfasst.ticket, 84.5);
+  assert.equal(erfasst.vollstaendig, true);
+  assert.deepEqual(erfasst.manuellePreise, ['Ticket']);
+  assert.equal(
+    berechnePreis({ ...basis, ticketPreis: '1' }, flumserberg).ticket,
+    61,
+  );
+});
+test('Autokosten enthalten Parkplatz und werden aufgeteilt', () => {
+  const p = berechnePreis(
+    { ...basis, auto: 'ja', verkehr: 'auto' },
+    flumserberg,
+  );
+  assert.equal(p.auto, 39);
+  assert.equal(p.miete, 68);
+  assert.equal(p.total, 178);
+  assert.equal(p.zugTotal, 164);
+});
+test('Eingaben werden serverseitig validiert', () => {
   assert.deepEqual(validiere(basis).fehler, {});
-  for (const personen of ['0', '6', '2.5', 'NaN', 'Infinity', ''])
+  for (const alter of ['', '-1', '19.5', '111', 'abc'])
+    assert.ok(validiere({ ...basis, alter }).fehler.alter);
+  for (const personen of ['0', '6', '2.5', 'NaN', ''])
     assert.ok(validiere({ ...basis, personen }).fehler.personen);
-  for (const datum of [
-    '2026-02-30',
-    '2026-13-01',
-    '',
-    'not-a-date',
-    '2031-01-01',
-  ])
+  for (const datum of ['2026-02-30', '2026-13-01', '', '2031-01-01'])
     assert.ok(validiere({ ...basis, datum }).fehler.datum);
+  for (const ticketPreis of ['-1', 'Infinity', '1001', '1.234', 'abc'])
+    assert.ok(validiere({ ...basis, ticketPreis }).fehler.ticketPreis);
   assert.ok(validiere({ ...basis, ziel: 'fremd' }).fehler.ziel);
   assert.ok(validiere({ ...basis, abo: 'gratis' }).fehler.abo);
   assert.ok(
     validiere({ ...basis, verkehr: 'auto', auto: 'nein' }).fehler.verkehr,
   );
 });
-test('Alle Gebiete, Aktivitäten, Abos und Personen: endliche Kosten und korrekte Summe', () => {
+test('Alle Gebiete liefern endliche Summen und weisen fehlende Preise aus', () => {
   for (const gebiet of beispielGebiete)
     for (const aktivitaet of ['ski', 'wandern'])
-      for (const abo of ['keins', 'halbtax', 'ga'])
-        for (const personen of ['1', '4', '5']) {
-          const p = berechnePreis(
-            {
-              ...basis,
-              aktivitaet,
-              abo,
-              personen,
-              auto: 'ja',
-              verkehr: 'auto',
-            },
-            gebiet,
-          );
-          assert.ok(Number.isFinite(p.total) && p.total >= 0);
-          assert.ok(
-            Math.abs(p.total - (p.anreise + p.ticket + p.miete + p.essen)) <
-              0.001,
-          );
-        }
+      for (const abo of ['keins', 'halbtax', 'ga']) {
+        const p = berechnePreis({ ...basis, aktivitaet, abo }, gebiet);
+        assert.ok(Number.isFinite(p.total) && p.total >= 0);
+        assert.equal(p.vollstaendig, p.offen.length === 0);
+      }
 });
