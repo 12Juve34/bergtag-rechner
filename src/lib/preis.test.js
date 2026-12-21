@@ -25,6 +25,15 @@ test('Altersgrenzen und Nachweise gelten je Anbieter', () => {
   assert.equal(tarifgruppe('laax', 18), 'erwachsen');
   assert.equal(tarifgruppe('arosa', 26), 'jungErwachsen');
   assert.equal(tarifgruppe('arosa', 27), 'erwachsen');
+  // Das Ergebnis nennt die verwendete Tarifgruppe.
+  assert.equal(
+    berechnePreis({ ...basis, alter: '19' }, flumserberg).tarifgruppe,
+    'jugend',
+  );
+  assert.equal(
+    berechnePreis({ ...basis, alter: '20' }, flumserberg).tarifgruppe,
+    'erwachsen',
+  );
 });
 test('Flumserberg berücksichtigt Alter, Wochenende und Feiertage', () => {
   const preis = (datum, alter) =>

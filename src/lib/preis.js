@@ -111,6 +111,17 @@ export function tarifgruppe(ziel, alter, lernend = 'nein') {
   return jahre < 20 ? 'jugend' : 'erwachsen';
 }
 
+// Bezeichnung der Tarifgruppe für die Anzeige im Ergebnis.
+export const tarifgruppenText = {
+  kleinkind: 'Kleinkind',
+  kind: 'Kind',
+  jugend: 'Jugend',
+  jungErwachsen: 'Junge Erwachsene',
+  lernend: 'Lernende und Studierende mit Ausweis',
+  senior: 'Senior',
+  erwachsen: 'Erwachsene',
+};
+
 const runden = (wert) => Math.round((wert + Number.EPSILON) * 100) / 100;
 
 // Veröffentlichte Wintertarife. Ein fehlender Wert wird nie als kostenlos behandelt.
@@ -198,6 +209,7 @@ export function berechnePreis(werte, gebiet) {
       ...(t.parkplatz === null && parkplatz !== null ? ['Parkplatz'] : []),
     ],
     gebietName: gebiet.name,
+    tarifgruppe: tarifgruppe(gebiet.id, werte.alter, werte.lernend),
     tarifInfo: {
       bahnText: gebiet.tarife?.bahnText,
       parkText: gebiet.tarife?.parkText,

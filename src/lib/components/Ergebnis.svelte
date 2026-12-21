@@ -1,6 +1,6 @@
 <script>
   import { enhance } from '$app/forms';
-  import { geld, datumText } from '#lib/preis.js';
+  import { geld, datumText, tarifgruppenText } from '#lib/preis.js';
   import Preisaufteilung from './Preisaufteilung.svelte';
   import VergleichZugAuto from './VergleichZugAuto.svelte';
   import VersteckteAngaben from './VersteckteAngaben.svelte';
@@ -30,6 +30,11 @@
   </p>
   <h1>Dein Bergtag im Überblick</h1>
   <p>{datumText(werte.datum)} · ab {werte.start}</p>
+  {#if preis.tarifgruppe}
+    <p class="klein">
+      Tarif: {tarifgruppenText[preis.tarifgruppe]} ({werte.alter} Jahre am Reisetag)
+    </p>
+  {/if}
   <div class="grosspreis">{geld(preis.total)}</div>
   <p>
     {preis.vollstaendig === false ? 'Teilbetrag' : 'geschätzt'} pro Person · {werte.verkehr ===
