@@ -10,13 +10,13 @@ const werte = {
   start: 'Zürich',
   aktivitaet: 'ski',
   abo: 'keins',
-  jugend: 'ja',
+  alter: '18',
+  lernend: 'nein',
   ausruestung: 'mieten',
   essen: 'picknick',
   auto: 'nein',
   personen: '4',
   verkehr: 'zug',
-  online: 'ja',
 };
 
 async function neuerBrowser() {
@@ -64,7 +64,7 @@ test('MongoDB-Workflow, fremder Browser und serverseitige Validierung', async ()
       headers: { Cookie: eigen },
     });
     assert.equal(detail.status, 200);
-    assert.match(await detail.text(), /118\.00/);
+    assert.match(await detail.text(), /164\.00/);
     const fremderAbruf = await fetch(`${basisUrl}/bergtage/${id}`, {
       headers: { Cookie: fremd },
     });
@@ -92,7 +92,7 @@ test('MongoDB-Workflow, fremder Browser und serverseitige Validierung', async ()
     const neu = await fetch(`${basisUrl}/bergtage/${id}`, {
       headers: { Cookie: eigen },
     });
-    assert.match(await neu.text(), /83\.00/);
+    assert.match(await neu.text(), /96\.00/);
     const ohneBestaetigung = await senden(
       `/bergtage/${id}/loeschen`,
       {},

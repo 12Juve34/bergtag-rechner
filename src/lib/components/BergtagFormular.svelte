@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { enhance } from '$app/forms';
-  import { standard, startorte } from '#lib/preis.js';
+  import { standard, startorte, tarifVorschau } from '#lib/preis.js';
   import Auswahl from './Auswahl.svelte';
   import Schrittanzeige from './Schrittanzeige.svelte';
   import Ergebnis from './Ergebnis.svelte';
@@ -21,7 +21,12 @@
   /** @type {HTMLDivElement | undefined} */
   let kopf = $state();
   $effect(() => {
-    werte = { ...standard, ...initial, ...(form?.werte || {}) };
+    werte = {
+      ...standard,
+      ...initial,
+      alter: initial.alter ?? '',
+      ...(form?.werte || {}),
+    };
   });
   // Ohne verfügbares Auto bleibt die Anreise beim Zug.
   $effect(() => {
@@ -29,6 +34,25 @@
   });
   onMount(() => {
     schritt = 1;
+  });
+  const gebiet = $derived(gebiete.find((g) => g.id === werte.ziel));
+  const tarife = $derived(tarifVorschau(werte, gebiet));
+  let letzterKontext = '';
+  $effect(() => {
+    const kontext = [
+      werte.ziel,
+      werte.datum,
+      werte.alter,
+      werte.lernend,
+      werte.aktivitaet,
+      werte.ausruestung,
+    ].join('|');
+    if (letzterKontext && letzterKontext !== kontext) {
+      werte.ticketPreis = '';
+      werte.mietePreis = '';
+      werte.parkPreis = '';
+    }
+    letzterKontext = kontext;
   });
   const fehler = $derived(form?.fehler || {});
   const ergebnis = $derived(!!form?.preis && !ergebnisVerbergen);
@@ -129,10 +153,7 @@
         aria-invalid={!!fehler.datum}
         aria-describedby="datum-hinweis"
       />{#if fehler.datum}<p class="feldfehler">{fehler.datum}</p>{/if}
-      <p class="klein" id="datum-hinweis">
-        Das Datum gehört zu deinem Plan. Die Beispielpreise bleiben an allen
-        Tagen gleich.
-      </p>
+      <p class="klein" id="datum-hinweis">Das Datum gehört zu deinem Plan.</p>
       <label for="start">Dein Startort</label><select
         data-reise-feld
         id="start"
@@ -173,21 +194,42 @@
         ]}
         fehler={fehler.abo}
       />
-      {#if werte.aktivitaet === 'ski'}
+      <label for="alter">Dein Alter am Reisetag</label>
+      <input
+        id="alter"
+        name="alter"
+        type="text"
+        inputmode="numeric"
+        pattern="[0-9]+"
+        maxlength="3"
+        bind:value={werte.alter}
+        required
+        aria-invalid={!!fehler.alter}
+        aria-describedby="alter-hinweis"
+      />
+      <p class="klein" id="alter-hinweis">
+        Die Altersgrenzen hängen vom Anbieter ab.
+      </p>
+      {#if fehler.alter}<p class="feldfehler">{fehler.alter}</p>{/if}
+      {#if werte.ziel === 'hoch-ybrig'}
         <Auswahl
-          name="jugend"
-          titel="Bist du unter 25?"
-          bind:wert={werte.jugend}
+          name="lernend"
+          titel="Hast du eine gültige Lernenden- oder Studierenden-Fotokarte?"
+          bind:wert={werte.lernend}
           optionen={[
             ['ja', 'Ja'],
             ['nein', 'Nein'],
           ]}
-          fehler={fehler.jugend}
+          fehler={fehler.lernend}
         />
         <p class="klein">
-          Unter 25 verwendet das Modell den Jugend-Skipass. Altersgrenzen
-          unterscheiden sich je nach Anbieter.
+          Der ermässigte Tarif gilt mit Nachweis ab 16 bis vor dem 25.
+          Geburtstag.
         </p>
+      {:else}
+        <input type="hidden" name="lernend" value="nein" />
+      {/if}
+      {#if werte.aktivitaet === 'ski'}
         <Auswahl
           name="ausruestung"
           titel="Deine Ausrüstung"
@@ -199,7 +241,6 @@
           fehler={fehler.ausruestung}
         />
       {:else}
-        <input type="hidden" name="jugend" value="nein" />
         <input type="hidden" name="ausruestung" value="eigene" />
         <p class="klein">
           Beim Wandern ist eine Bergbahnfahrt eingerechnet. Ausrüstungsmiete
@@ -261,11 +302,34 @@
         <input type="hidden" name="verkehr" value="zug" />
         <p class="klein">Ohne Auto rechnen wir mit der Anreise per Zug.</p>
       {/if}
-      <input
-        type="hidden"
-        name="online"
-        value={werte.aktivitaet === 'ski' ? werte.online : 'nein'}
-      />
+      {#if werte.alter && werte.datum && gebiet?.tarife}
+        {#each [{ key: 'ticketPreis', titel: 'Ticketpreis', fehlt: tarife.ticket === null, url: werte.aktivitaet === 'ski' ? gebiet.tarife.skiUrl : gebiet.tarife.bahnUrl }, { key: 'mietePreis', titel: 'Mietpreis', fehlt: tarife.miete === null, url: gebiet.tarife.mieteUrl }, { key: 'parkPreis', titel: 'Parkpreis pro Auto', fehlt: tarife.parkplatz === null && werte.auto === 'ja', url: gebiet.tarife.parkUrl }] as feld}
+          {#if feld.fehlt}
+            <label for={feld.key}>{feld.titel} in CHF, falls bekannt</label>
+            <input
+              id={feld.key}
+              name={feld.key}
+              type="text"
+              inputmode="decimal"
+              bind:value={werte[feld.key]}
+              aria-invalid={!!fehler[feld.key]}
+            />
+            <p class="klein">
+              Kein fester Tarif im Katalog. <a
+                href={feld.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Beim Anbieter prüfen
+              </a>
+              und den Preis eintragen. Ohne Angabe bleibt die Summe unvollständig.
+            </p>
+            {#if fehler[feld.key]}<p class="feldfehler">
+                {fehler[feld.key]}
+              </p>{/if}
+          {/if}
+        {/each}
+      {/if}
       <button class="primaer" disabled={beschaeftigt}>
         {beschaeftigt ? 'Wird berechnet …' : 'Bergtag berechnen →'}
       </button>
