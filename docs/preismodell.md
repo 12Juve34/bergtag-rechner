@@ -1,24 +1,31 @@
-# Wie die Preise entstehen
+# Wie der Preis berechnet wird
 
-Stand: 30.11.2026, Modell `2026-11-v1`.
+Stand: 21.12.2026, Modell `2026-12-v2` (nach US-6 und US-7). Die Quellen stehen in [preisquellen.md](preisquellen.md).
 
-Die Zahlen in diesem ersten Prototyp sind **frei gewählte Beispielwerte**, keine aktuellen Gebietstarife. Der Autokostenansatz von CHF 0.74/km wurde bei TCS geprüft; die vereinfachte Halbtax-Regel bei SBB gegengeprüft. Was diese Quellen tragen und was weiterhin angenommen ist, steht in den [Preisquellen](preisquellen.md). Das ist eine bewusste Grenze der ersten Umsetzung. Die vorhandenen Quellenlinks in der README sind Anlaufstellen zur späteren Prüfung, kein Beleg für diese Zahlen. Vor der Endabgabe müssen die Ansätze mit Datum und Quellen überprüft oder durch nachvollziehbare Werte ersetzt werden.
+Der Preis pro Person setzt sich aus vier Teilen zusammen. Die Berechnung läuft immer auf dem Server in [`src/lib/preis.js`](../src/lib/preis.js). Preise aus dem Browser werden nie übernommen.
 
-Die Beispielwerte stehen in `src/lib/server/katalog.js` und werden ohne Überschreiben vorhandener Daten in MongoDB `skigebiete` eingetragen. Die Rechnung liest diese Collection. Gespeicherte Pläne behalten ihren Preisstand; Bearbeiten berechnet mit dem aktuellen Katalog neu.
+1. **Tarifgruppe bestimmen:** aus Gebiet, Alter am Reisetag und (nur Hoch-Ybrig) Lernenden-/Studierendenausweis.
+2. **Ticket:** Skitageskarte oder beim Wandern die Bergbahn. Beim Flumserberg gilt an Wochenenden und Feiertagen ein höherer Tarif. Mit Halbtax oder GA gilt bei der Bergbahn der Abo-Tarif, falls der Anbieter einen hat.
+3. **Miete:** nur bei Ski mit Mietausrüstung, je nach Alter oder Tarifgruppe.
+4. **Anreise:** Zug (Modellwert, Halbtax halbiert, GA gratis) oder Auto (TCS-Kilometerkosten plus Parkplatz, geteilt durch die Personen).
+5. **Essen:** Picknick CHF 10 oder Restaurant je Gebiet.
 
-| Wert            | Annahme                                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Zug             | Hin- und Rückfahrt, 2. Klasse, ab Zürich; Halbtax Faktor 0.5, bestehendes GA Faktor 0                                                      |
-| Auto            | Einfache Distanz × 2 × CHF 0.74/km, plus Parkplatz, geteilt durch 1–5 Personen in einem Auto; Vollkostenmodell, keine reine Benzinrechnung |
-| Startort        | Zürich Faktor 1, Winterthur 1.1, St. Gallen 0.9; grobe Modellfaktoren für Distanz und Zug, keine echten Routen                             |
-| Skifahren       | Tageskarte Erwachsene bzw. Modell-Jugendpreis bei unter 25; Mietausrüstung optional                                                        |
-| Wandern         | Bergbahnfahrt retour, keine Ausrüstungsmiete                                                                                               |
-| Essen           | Picknick CHF 10; Restaurant je Gebiet                                                                                                      |
-| Online-Spartipp | 20 % Modellrabatt auf den Skipass, nicht auf die übrigen Kosten; kein geprüftes Angebot                                                    |
-| Datum           | Wird gespeichert, beeinflusst die Modellpreise nicht. Keine Saison-, Wetter- oder Verfügbarkeitsprüfung                                    |
+Fehlt ein belegter Preis, wird er nie als 0 gerechnet. Das Ergebnis heisst dann «Teilbetrag» und nennt den fehlenden Teil. Für Daten ausserhalb der Saison 01.11.2026–30.04.2027 gibt es keinen bestätigten Preis.
 
-Der Zugpreis und persönliche Rabatte gelten nur für die Person, die die App ausfüllt. Die Autokosten werden auf die angegebene Gruppe verteilt. Alle Ausgaben werden als Schätzung pro Person ausgewiesen. GA-Kaufpreis, Kleidung, Versicherung und weitere persönliche Ausgaben sind nicht enthalten.
+## Referenzbeispiel
 
-Das vorbereitete Figma-Beispiel ist bewusst reproduzierbar: Flumserberg, Zürich, Ski, kein Abo, unter 25, Miete, Picknick, Zug ergibt 25 + 60 + 35 + 10 = CHF 130. Online-Tipp ergibt CHF 118. Eigene Ausrüstung bei beibehaltenem Tipp ergibt CHF 83. Diese Übereinstimmung ist ein Testbeispiel, keine Tarifbestätigung.
+Flumserberg, Samstag 09.01.2027, ab Zürich, Ski, 19 Jahre, kein Abo, Mietausrüstung, Picknick, Zug:
 
-Prüfstellen vor einer realistischen Kalkulation: offizielle SBB-Tarifangebote und Websites der jeweiligen Bergbahnen (Flumserberg, Hoch-Ybrig, Laax, Engelberg, Stoos, Arosa Lenzerheide) für Tageskarten, Altersgrenzen, Mietpreise und Parkplätze. Keine Tarifdaten aus Nutzertests erfinden.
+| Teil                       | CHF        |
+| -------------------------- | ---------- |
+| Zug retour (Modell)        | 25.00      |
+| Skipass Jugend, Wochenende | 61.00      |
+| Miete Ski + Schuhe         | 68.00      |
+| Picknick                   | 10.00      |
+| **Total pro Person**       | **164.00** |
+
+Mit 20 Jahren gilt der Erwachsenentarif (76.00), das Total steigt auf 179.00.
+
+## Änderung gegenüber Übung 11
+
+Bis zum 21.12.2026 rechnete die App mit frei gewählten Beispielpreisen, einer Kategorie «unter 25» und einem angenommenen Online-Rabatt von 20 %. Das Rechenbeispiel aus meinem Mockup (130 → 118 → 83) stammt aus dieser Zeit. Mit US-6 und US-7 habe ich diese Annahmen durch belegte Anbieterpreise ersetzt, weil der Rabatt nicht belegbar war und «unter 25» nicht den echten Altersgrenzen entspricht. Der Spartipp verweist jetzt auf das Ticketangebot des Anbieters statt einen erfundenen Rabatt abzuziehen.
