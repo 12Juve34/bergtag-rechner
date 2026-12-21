@@ -33,3 +33,11 @@ Nach dem ersten Stand von Codex habe ich den Code in VS Code durchgearbeitet und
 ## 02.12.2026: User Stories und Issues
 
 Mein Dozent hat gesagt, dass User Stories immer nach demselben Schema erstellt werden sollen. Claude hat mir dafür ein Schema vorgeschlagen, die Issue-Vorlage und `docs/user-stories.md` angelegt und die Stories US-1 bis US-5 aus meinen Personas und Kernfunktionen formuliert. Die Akzeptanzkriterien wurden mit dem bestehenden Code abgeglichen. Das Label und die Issues auf GitHub habe ich selbst angelegt.
+
+## 21.12.2026: Project Board, US-6, US-7 und Projektplan
+
+- **Project Board und Issues:** Das Board und die Issues US-6 bis US-8 nach meiner Vorlage habe ich selbst auf GitHub angelegt.
+- **US-6 und US-7 mit einem KI-Agenten in ChatGPT (OpenAI):** Ich habe den Auftrag gegeben, die Altersgrenzen und echten Tarife der sechs Gebiete umzusetzen. Der Agent hat die Anbieterseiten recherchiert, `BergtagFormular.svelte`, `preis.js`, `katalog.js`, `db.js`, drei Ergebnis-Komponenten und die Tests geändert. Weil er meinen VS-Code-Ordner nicht beschreiben und nicht pushen konnte, hat er in einer Arbeitskopie gearbeitet und die Dateien über die GitHub-Oberfläche in den Branch `us6-us7-wintertarife` hochgeladen. Daraus ist [Pull Request #9](https://github.com/12Juve34/bergtag-rechner/pull/9) entstanden, der Issue #6 geschlossen hat. Laut seinem Bericht liefen `npm test` (8 Tests), `npm run check` und der Build ohne Fehler. Den Workflow-Test gegen die Datenbank hat er nicht ausgeführt.
+- **Gut:** Der Agent hat keine Preise erfunden. Wo ein Anbieter nur dynamische Preise hat, zeigt die App jetzt einen Teilbetrag und ein Eingabefeld.
+- **Schlecht:** Ein Akzeptanzkriterium aus Issue #6 fehlte trotzdem: Das Ergebnis zeigte nicht an, welche Tarifgruppe verwendet wurde. Ausserdem hat er die Dokumentation nicht nachgeführt, obwohl das in AGENTS.md steht.
+- **Prüfung mit Claude (Anthropic):** Claude hat den gemergten Stand frisch von GitHub geprüft (8 Tests grün, check 0 Fehler, Build ok), eine Stichprobe der Hoch-Ybrig-Preise mit bergfex verglichen, die fehlende Anzeige der Tarifgruppe mit Test ergänzt, den Projektplan nach ITPM entworfen und README, Preisquellen, Preismodell und User Stories nachgeführt.

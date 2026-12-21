@@ -64,3 +64,38 @@ US-1 bis US-5 beschreiben den Mindestumfang. Sie wurden am 02.12.2026 nachträgl
 - [x] Nach dem Löschen des letzten Plans zeigt die Liste einen freundlichen Hinweis.
 
 **Priorität:** Muss · **Bezug:** Workflow 3 (Löschen)
+
+## US-6: Jugendtarife nach Gebiet berücksichtigen
+
+**Als** Jonas (Student mit kleinem Budget)
+**möchte ich** den zu meinem Alter passenden Tarif des Skigebiets sehen,
+**damit** meine Kostenschätzung zur Reise passt.
+
+- [x] Die Eingabe erfasst das Alter für die Tarifauswahl.
+- [x] Die Berechnung verwendet die dokumentierten Altersgrenzen des gewählten Gebiets und der Saison.
+- [x] Das Ergebnis zeigt die verwendete Tarifkategorie an.
+- [x] Bei fehlendem oder ungültigem Alter erscheint eine verständliche Fehlermeldung.
+- [x] Fehlt ein belegter Tarif, wird der Preis als Teilbetrag gekennzeichnet.
+
+**Priorität:** Soll · **Bezug:** Workflow 1, persönliche Angaben und Ergebnis · [Issue #6](https://github.com/12Juve34/bergtag-rechner/issues/6)
+
+## US-7: Preisannahmen mit Quellen belegen
+
+**Als** Jonas (Student mit kleinem Budget)
+**möchte ich** die Herkunft und Gültigkeit der verwendeten Preise sehen,
+**damit** ich die Schätzung für meinen Ausflug einschätzen kann.
+
+- [x] Für belegte Preise sind Quelle und Gültigkeitszeitraum einsehbar (Ergebnis → «Tarife und Annahmen», [Preisquellen](preisquellen.md)).
+- [x] Die Berechnung nutzt nur Preise, deren Gebiet und Tarif zum gewählten Fall passen.
+- [x] Nicht belegte Werte sind als Modellwerte oder Teilbetrag gekennzeichnet.
+- [x] Ist für das gewählte Datum kein gültiger Tarif hinterlegt, wird kein bestätigter Preis angezeigt.
+
+**Priorität:** Soll · **Bezug:** Workflow 1, Ergebnis und Kostenaufteilung · [Issue #7](https://github.com/12Juve34/bergtag-rechner/issues/7)
+
+## US-8: Usability-Test auswerten
+
+**Als** Lena (organisiert Ausflüge)
+**möchte ich** nachvollziehen können, welche Schritte anderen Studierenden bei der Planung Schwierigkeiten bereiten,
+**damit** die App bei der Planung besser unterstützt.
+
+Offen, siehe [Issue #8](https://github.com/12Juve34/bergtag-rechner/issues/8).
