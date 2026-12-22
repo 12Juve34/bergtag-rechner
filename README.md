@@ -192,9 +192,9 @@ flowchart TD
 - **Nachweise:** [Testplan](docs/evaluation/testplan.md), [Testaufgaben](docs/evaluation/testaufgaben.md), [Protokolle P1 und P2](docs/evaluation/protokolle.md) (aus meinen handschriftlichen Notizen, anonymisiert, auch als [PDF](docs/evaluation/usability-test-protokolle.pdf)) und [Auswertung mit Issue Map](docs/evaluation/auswertung.md).
 - **Zusammenfassung der Resultate:** Das Konzept funktioniert: Den Kern der App, Kosten berechnen und einen Plan anpassen, haben beide Personen schnell und ohne Hilfe geschafft, und die Gestaltung kam gut an. Die Probleme liegen bei der Auffindbarkeit von zwei Funktionen, dem Spartipp und dem Löschen, nicht beim Ablauf selbst. Mit nur zwei Personen sind das Tendenzen, keine gesicherten Zahlen.
 - **Abgeleitete Verbesserungen:**
-  1. **Spartipp direkt beim Preis (I1, hoch, US-9):** als gut sichtbare Karte direkt unter dem Total, mit dem konkreten Nutzen in Franken, wo er belegbar ist.
-  2. **Löschen in der Übersicht (I2, mittel, US-10):** Link «Löschen» auf jeder Karte in «Meine Bergtage», die Bestätigung bleibt.
-  3. **Budget-Check (I4, US-11):** Budget eingeben, Differenz und passende Sparmöglichkeiten anzeigen. Wird als Erweiterung umgesetzt (Kap. 4.1).
+  1. **Spartipp direkt beim Preis (I1, hoch, [US-9](https://github.com/12Juve34/bergtag-rechner/issues/10)):** als gut sichtbare Karte direkt unter dem Total, mit dem konkreten Nutzen in Franken, wo er belegbar ist.
+  2. **Löschen in der Übersicht (I2, mittel, [US-10](https://github.com/12Juve34/bergtag-rechner/issues/11)):** Link «Löschen» auf jeder Karte in «Meine Bergtage», die Bestätigung bleibt.
+  3. **Budget-Check (I4, [US-11](https://github.com/12Juve34/bergtag-rechner/issues/12)):** Budget eingeben, Differenz und passende Sparmöglichkeiten anzeigen. Wird als Erweiterung umgesetzt (Kap. 4.1).
 
   Schon seit dem Test umgesetzt: Mit US-6 und US-7 verlinkt das Ergebnis die Anbieter (Wunsch von P2), und die Preise sind mit Quelle, «geschätzt» oder «Teilbetrag» gekennzeichnet (I3). Ob das reicht, ist noch nicht mit Nutzenden geprüft.
 

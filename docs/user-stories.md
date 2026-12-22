@@ -115,7 +115,7 @@ US-1 bis US-5 beschreiben den Mindestumfang. Sie wurden am 02.12.2026 nachträgl
 - [ ] Ist keine Ersparnis belegt, nennt die Karte nur den Tipp, ohne Frankenbetrag.
 - [ ] Gibt es keine Sparmöglichkeit, erscheint keine Karte.
 
-**Priorität:** Soll · **Bezug:** Workflow 1, Usability-Test Issue I1 ([Auswertung](evaluation/auswertung.md))
+**Priorität:** Soll · **Bezug:** Workflow 1, Usability-Test Issue I1 ([Auswertung](evaluation/auswertung.md)) · [Issue #10](https://github.com/12Juve34/bergtag-rechner/issues/10)
 
 ## US-10: Bergtag direkt in der Übersicht löschen
 
@@ -128,7 +128,7 @@ US-1 bis US-5 beschreiben den Mindestumfang. Sie wurden am 02.12.2026 nachträgl
 - [ ] «Abbrechen» behält den Plan.
 - [ ] Nach dem Löschen bleibt man in der Übersicht und sieht eine Bestätigung.
 
-**Priorität:** Soll · **Bezug:** Workflow 3, Usability-Test Issue I2 ([Auswertung](evaluation/auswertung.md))
+**Priorität:** Soll · **Bezug:** Workflow 3, Usability-Test Issue I2 ([Auswertung](evaluation/auswertung.md)) · [Issue #11](https://github.com/12Juve34/bergtag-rechner/issues/11)
 
 ## US-11: Budget-Check
 
@@ -142,5 +142,5 @@ US-1 bis US-5 beschreiben den Mindestumfang. Sie wurden am 02.12.2026 nachträgl
 - [ ] Ohne Budget verhält sich die App wie bisher.
 - [ ] Ein negatives oder ungültiges Budget führt zu einer verständlichen Fehlermeldung.
 
-**Priorität:** Kann · **Bezug:** Workflow 1, Idee von P2 im Usability-Test (Issue I4), Erweiterung in Kap. 4
+**Priorität:** Kann · **Bezug:** Workflow 1, Idee von P2 im Usability-Test (Issue I4), Erweiterung in Kap. 4 · [Issue #12](https://github.com/12Juve34/bergtag-rechner/issues/12)
 
