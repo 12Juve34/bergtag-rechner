@@ -180,7 +180,7 @@ flowchart TD
 - **Vorgehen:** Moderierter Test vor Ort in der Kleinklasse am 16.12.2026, gegenseitig unter Mitstudierenden, die meinen Prototyp noch nicht kannten. Methode «Lautes Denken», ca. 10 Minuten pro Person. Ich war Testleiter: Aufgabe geben, beobachten, möglichst nicht eingreifen, Fragen erst am Schluss. Für jede Person habe ich ein neues privates Browserfenster geöffnet und mit dem [Protokoll und Feedback Grid](docs/evaluation/protokollvorlage.md) mitgeschrieben.
 - **Stichprobe:** 2 Mitstudierende aus der Kleinklasse (P1, P2), beide Studierende und damit in meiner Zielgruppe. Sie kannten den Prototyp vorher nicht. Einen separaten Pilottest gab es nicht.
 - **Aufgaben/Szenarien:** Ausgangslage: 21 Jahre, Student in Zürich, kein Halbtax, keine eigene Ski, Skitag in den Flumserbergen mit drei Kollegen. Vier Aufgaben ([Testaufgaben](docs/evaluation/testaufgaben.md)), bewusst ohne die Wörter aus der App: 1. herausfinden, was der Tag kostet (Zug, Picknick), 2. den Tag möglichst günstig machen und für später behalten, 3. den Plan anpassen, weil ein Kollege Ski leiht, 4. den Plan entfernen, weil der Ausflug ausfällt.
-- **Kennzahlen & Beobachtungen:** 7 von 8 Aufgaben (88 %) wurden ohne Hilfe gelöst. Kosten berechnen (Aufgabe 1) und Plan anpassen (Aufgabe 3) gingen bei beiden schnell und ohne Probleme. Beim Sparen (Aufgabe 2) brauchte P1 Zeit, um den Spartipp zu finden, und P2 fand ihn nur mit Hilfe. Beim Löschen (Aufgabe 4) mussten beide zuerst suchen, P2 fand es erst beim zweiten Versuch. Zeiten habe ich nur grob notiert. Die Issues habe ich in einer Issue Map pro Arbeitsschritt gesammelt und nach Schweregrad bewertet:
+- **Kennzahlen & Beobachtungen:** 7 von 8 Aufgaben (88 %) wurden ohne Hilfe gelöst. Kosten berechnen (Aufgabe 1) und Plan anpassen (Aufgabe 3) gingen bei beiden schnell und ohne Probleme. Beim Sparen (Aufgabe 2) brauchte P1 Zeit, um den Spartipp zu finden, und P2 fand ihn nur mit Hilfe. Beim Löschen (Aufgabe 4) mussten beide zuerst suchen, P2 fand es erst beim zweiten Versuch. Zeiten habe ich nur grob notiert, und einen Fragebogen (z. B. SUS) gab es aus Zeitgründen nicht. Die Issues habe ich in einer Issue Map pro Arbeitsschritt gesammelt und nach Schweregrad bewertet:
 
   | Nr. | Issue                                               | Betroffen | Schweregrad (0–4) | Entscheid           |
   | --- | --------------------------------------------------- | --------- | ----------------- | ------------------- |
@@ -192,9 +192,9 @@ flowchart TD
 - **Nachweise:** [Testplan](docs/evaluation/testplan.md), [Testaufgaben](docs/evaluation/testaufgaben.md), [Protokolle P1 und P2](docs/evaluation/protokolle.md) (aus meinen handschriftlichen Notizen, anonymisiert, auch als [PDF](docs/evaluation/usability-test-protokolle.pdf)) und [Auswertung mit Issue Map](docs/evaluation/auswertung.md).
 - **Zusammenfassung der Resultate:** Das Konzept funktioniert: Den Kern der App, Kosten berechnen und einen Plan anpassen, haben beide Personen schnell und ohne Hilfe geschafft, und die Gestaltung kam gut an. Die Probleme liegen bei der Auffindbarkeit von zwei Funktionen, dem Spartipp und dem Löschen, nicht beim Ablauf selbst. Mit nur zwei Personen sind das Tendenzen, keine gesicherten Zahlen.
 - **Abgeleitete Verbesserungen:**
-  1. **Spartipp direkt beim Preis (I1, hoch):** als gut sichtbare Karte direkt unter dem Total, mit dem konkreten Nutzen in Franken, wo er belegbar ist.
-  2. **Löschen in der Übersicht (I2, mittel):** Link «Löschen» auf jeder Karte in «Meine Bergtage», die Bestätigung bleibt.
-  3. **Budget-Check (I4):** Budget eingeben, Differenz und passende Sparmöglichkeiten anzeigen. Wird als Erweiterung umgesetzt (Kap. 4.1).
+  1. **Spartipp direkt beim Preis (I1, hoch, US-9):** als gut sichtbare Karte direkt unter dem Total, mit dem konkreten Nutzen in Franken, wo er belegbar ist.
+  2. **Löschen in der Übersicht (I2, mittel, US-10):** Link «Löschen» auf jeder Karte in «Meine Bergtage», die Bestätigung bleibt.
+  3. **Budget-Check (I4, US-11):** Budget eingeben, Differenz und passende Sparmöglichkeiten anzeigen. Wird als Erweiterung umgesetzt (Kap. 4.1).
 
   Schon seit dem Test umgesetzt: Mit US-6 und US-7 verlinkt das Ergebnis die Anbieter (Wunsch von P2), und die Preise sind mit Quelle, «geschätzt» oder «Teilbetrag» gekennzeichnet (I3). Ob das reicht, ist noch nicht mit Nutzenden geprüft.
 

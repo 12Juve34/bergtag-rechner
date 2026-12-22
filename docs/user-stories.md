@@ -103,3 +103,44 @@ US-1 bis US-5 beschreiben den Mindestumfang. Sie wurden am 02.12.2026 nachträgl
 - [x] Die Issues sind nach Schweregrad bewertet und daraus Verbesserungen abgeleitet ([Auswertung](evaluation/auswertung.md)).
 
 **Priorität:** Muss · **Bezug:** alle drei Workflows · [Issue #8](https://github.com/12Juve34/bergtag-rechner/issues/8)
+
+## US-9: Spartipp direkt beim Preis
+
+**Als** Jonas (Student mit kleinem Budget)
+**möchte ich** den Spartipp direkt beim Total sehen,
+**damit** ich ohne Suchen weiss, wie mein Tag günstiger wird.
+
+- [ ] Der Spartipp steht als eigene Karte direkt unter dem Total.
+- [ ] Lässt sich die Ersparnis aus den hinterlegten Preisen berechnen, nennt die Karte sie in Franken (z. B. Picknick statt Restaurant).
+- [ ] Ist keine Ersparnis belegt, nennt die Karte nur den Tipp, ohne Frankenbetrag.
+- [ ] Gibt es keine Sparmöglichkeit, erscheint keine Karte.
+
+**Priorität:** Soll · **Bezug:** Workflow 1, Usability-Test Issue I1 ([Auswertung](evaluation/auswertung.md))
+
+## US-10: Bergtag direkt in der Übersicht löschen
+
+**Als** Lena (organisiert Ausflüge)
+**möchte ich** einen Plan direkt in «Meine Bergtage» löschen,
+**damit** ich nicht zuerst die Detailseite suchen muss.
+
+- [ ] Jede Karte in «Meine Bergtage» hat einen Link «Löschen».
+- [ ] Vor dem Löschen kommt dieselbe Bestätigung wie auf der Detailseite.
+- [ ] «Abbrechen» behält den Plan.
+- [ ] Nach dem Löschen bleibt man in der Übersicht und sieht eine Bestätigung.
+
+**Priorität:** Soll · **Bezug:** Workflow 3, Usability-Test Issue I2 ([Auswertung](evaluation/auswertung.md))
+
+## US-11: Budget-Check
+
+**Als** Jonas (Student mit kleinem Budget)
+**möchte ich** mein Budget pro Person eingeben,
+**damit** ich sofort sehe, ob der Tag drinliegt und wo ich sparen kann.
+
+- [ ] Im Formular kann ich optional ein Budget pro Person in CHF eingeben.
+- [ ] Das Ergebnis zeigt, ob der Preis im Budget liegt, und die Differenz in Franken.
+- [ ] Liegt der Preis über dem Budget, nennt das Ergebnis passende Sparmöglichkeiten.
+- [ ] Ohne Budget verhält sich die App wie bisher.
+- [ ] Ein negatives oder ungültiges Budget führt zu einer verständlichen Fehlermeldung.
+
+**Priorität:** Kann · **Bezug:** Workflow 1, Idee von P2 im Usability-Test (Issue I4), Erweiterung in Kap. 4
+

@@ -40,11 +40,13 @@ Schweregrad: 0 kein Problem · 1 kosmetisch · 2 klein · 3 gross · 4 Katastrop
 
 ## Handlungsempfehlungen
 
-1. **Spartipp direkt beim Preis (I1, hoch):** Den Spartipp als eigene, gut sichtbare Karte direkt unter dem Total zeigen, mit dem konkreten Nutzen in Franken, wo er belegbar ist (z. B. «Picknick statt Restaurant: CHF 18 günstiger»). Keine erfundenen Rabatte.
-2. **Löschen in der Übersicht (I2, mittel):** In «Meine Bergtage» auf jeder Karte einen Link «Löschen» anbieten, die Bestätigung bleibt.
-3. **Budget-Check (I4):** Budget eingeben, Differenz zum Preis anzeigen und passende Sparmöglichkeiten nennen. Diese Idee stammt direkt aus dem Test und wird eine Erweiterung (README Kap. 4.1).
+1. **Spartipp direkt beim Preis (I1, hoch) → US-9:** Den Spartipp als eigene, gut sichtbare Karte direkt unter dem Total zeigen, mit dem konkreten Nutzen in Franken, wo er belegbar ist (z. B. Flumserberg: Picknick CHF 10 statt Restaurant CHF 28, also CHF 18 günstiger; Modellwerte aus dem [Preismodell](../preismodell.md)). Keine erfundenen Rabatte.
+2. **Löschen in der Übersicht (I2, mittel) → US-10:** In «Meine Bergtage» auf jeder Karte einen Link «Löschen» anbieten, die Bestätigung bleibt.
+3. **Budget-Check (I4) → US-11:** Budget eingeben, Differenz zum Preis anzeigen und passende Sparmöglichkeiten nennen. Diese Idee stammt direkt aus dem Test und wird eine Erweiterung (README Kap. 4.1).
 
 **Schon umgesetzt seit dem Test:** Mit US-6 und US-7 (21.12.2026) verlinkt das Ergebnis die Anbieter-Websites, die Preise stammen von den Anbietern mit Datum, und das Ergebnis zeigt «geschätzt» oder «Teilbetrag» mit Erklärung. Damit sind der Wunsch nach Anbieterlinks und Issue I3 aufgenommen. Ob das für Nutzende reicht, ist noch nicht getestet.
+
+Die drei Verbesserungen sind als User Stories US-9 bis US-11 im gleichen Schema erfasst ([User Stories](../user-stories.md)) und kommen auf das Board.
 
 ## Fazit
 
@@ -53,5 +55,6 @@ Das Konzept stimmt: Den Kern der App, also Kosten berechnen und einen Plan anpas
 ## Grenzen
 
 - Nur zwei Testpersonen, beide aus der Kleinklasse. Die Ergebnisse zeigen Tendenzen, keine gesicherten Zahlen.
-- Zeiten nicht gestoppt, nur grob notiert. Die Abschlussfragen wurden nicht gestellt.
+- Zeiten nicht gestoppt, nur grob notiert. Darum gibt es keine mittlere Zeit pro Aufgabe.
+- Die Abschlussfragen und ein Fragebogen (z. B. SUS) wurden aus Zeitgründen nicht gemacht. Darum gibt es keinen SUS-Score.
 - Getestet wurde die Version vor US-6 und US-7. Die neuen Tarife, die Altersabfrage und der Teilbetrag sind noch nicht mit Nutzenden geprüft.
