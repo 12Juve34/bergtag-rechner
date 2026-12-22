@@ -98,4 +98,8 @@ US-1 bis US-5 beschreiben den Mindestumfang. Sie wurden am 02.12.2026 nachträgl
 **möchte ich** nachvollziehen können, welche Schritte anderen Studierenden bei der Planung Schwierigkeiten bereiten,
 **damit** die App bei der Planung besser unterstützt.
 
-Offen, siehe [Issue #8](https://github.com/12Juve34/bergtag-rechner/issues/8).
+- [x] Mindestens zwei passende Testpersonen bearbeiten die Aufgaben aus dem Testplan (P1, P2 am 16.12.2026).
+- [x] Aufgabenerfolg, Zeit, Fehlklicks und Rückfragen sind pro Person anonymisiert festgehalten ([Protokolle](evaluation/protokolle.md)).
+- [x] Die Issues sind nach Schweregrad bewertet und daraus Verbesserungen abgeleitet ([Auswertung](evaluation/auswertung.md)).
+
+**Priorität:** Muss · **Bezug:** alle drei Workflows · [Issue #8](https://github.com/12Juve34/bergtag-rechner/issues/8)

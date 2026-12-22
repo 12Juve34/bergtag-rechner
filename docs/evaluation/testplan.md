@@ -31,3 +31,10 @@ Mindestens 2 Mitstudierende aus der Kleinklasse (Zielgruppe Studierende 18–25)
 - Aufgabe gelöst: ja / mit Hilfe / nein
 - Zeit pro Aufgabe
 - Anzahl Fehlklicks und Rückfragen
+
+## Durchführung (Nachtrag)
+
+- Durchgeführt am 16.12.2026 in der Kleinklasse mit **2 Mitstudierenden** (P1, P2).
+- Einen separaten Pilottest gab es nicht. Die Testaufgaben wurden unverändert verwendet.
+- Zeiten wurden nicht gestoppt, sondern grob notiert. Die Abschlussfragen wurden aus Zeitgründen nicht gestellt.
+- Ergebnisse: [Protokolle](protokolle.md) und [Auswertung](auswertung.md).
