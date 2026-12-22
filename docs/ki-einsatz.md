@@ -41,3 +41,8 @@ Mein Dozent hat gesagt, dass User Stories immer nach demselben Schema erstellt w
 - **Was gut lief:** Es wurden keine Preise erfunden. Wo ein Anbieter nur dynamische Preise hat, zeigt die App einen Teilbetrag und ein Feld zum Eintragen.
 - **Was nicht gut lief:** Die Anzeige der Tarifgruppe aus Issue #6 fehlte noch, und die Dokumentation war nicht nachgeführt.
 - **Prüfung und Korrektur mit Claude:** Tests, Code-Prüfung und Build kontrolliert, die fehlende Anzeige der Tarifgruppe ergänzt und einen Fehler bei den Gebietsnamen in der Datenbank behoben. Dazu kamen der Entwurf des Projektplans und die Doku. Am Schluss wurde der ganze Ablauf online durchgespielt: Flumserberg, 09.01.2027, 19 Jahre = CHF 164.00 («Tarif: Jugend»), mit 20 Jahren CHF 179.00 («Tarif: Erwachsene»), Speichern, Bearbeiten und Löschen.
+
+## 22.12.2026: Auswertung Usability-Test (US-8)
+
+- **Selbst gemacht:** Die Tests mit P1 und P2 am 16.12. habe ich selbst durchgeführt und von Hand protokolliert.
+- **Mit KI:** Beim Übertragen meiner Notizen in die Protokollvorlage hat eine KI die Texte sprachlich ergänzt. Dabei entstand auch ein ausgedachtes Beispielprotokoll für eine dritte Person. Das habe ich nicht übernommen, weil es keine echten Daten sind. Mit Claude habe ich die Protokolle bereinigt (nur meine Beobachtungen, Ergänzungen als «abgeleitet» markiert), die Issue Map erstellt und README Kap. 3.5 geschrieben.
